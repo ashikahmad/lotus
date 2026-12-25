@@ -42,7 +42,7 @@ def share_button(title, text, url, label="Share", cls="btn btn--ghost btn--sm"):
 # ---------- card faces ----------
 def card_front(law, href=None, flip_back=False):
     c = CATEGORIES[law["cat"]]
-    more = (f'<a class="c-more" href="{href}" data-vt-card>Details<span aria-hidden="true"> →</span></a>' if href else "")
+    more = (f'<a class="c-more" href="{href}" data-vt-card>Details<svg class="c-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></svg></a>' if href else "")
     back_btn = (f'<button class="c-turn" type="button" data-turn aria-label="Turn {e(law["name"])} face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     return f'''<div class="card card--front" style="--c:{c['color']}">
@@ -63,7 +63,7 @@ def card_back(law):
 
 def cover_card(href=None, flip_back=False):
     chips = "".join(f'<span class="c-chip" style="--c:{CATEGORIES[k]["color"]}">{icon(k)}</span>' for k in CATEGORIES)
-    more = (f'<a class="c-more" href="{href}" data-vt-card>About<span aria-hidden="true"> →</span></a>' if href else "")
+    more = (f'<a class="c-more" href="{href}" data-vt-card>About<svg class="c-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></svg></a>' if href else "")
     back_btn = ('<button class="c-turn" type="button" data-turn aria-label="Turn the cover face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     foot = (f'<div class="c-box c-foot"><p>Fifteen laws in four suits, and the story behind each.</p>{more}</div>' if href else

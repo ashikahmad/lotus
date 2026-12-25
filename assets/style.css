@@ -73,6 +73,7 @@ p{margin:0}
 .fan-card--1{transform:translateX(-50%) rotate(2deg);z-index:3}
 .fan-card--2{transform:translateX(-50%) rotate(-12deg) translateX(-10%);z-index:2}
 .fan-card--3{transform:translateX(-50%) rotate(14deg) translateX(12%);z-index:1}
+.fan-card .c-name{visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
   .fan-card{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   .hero-fan:hover .fan-card--2{transform:translateX(-50%) rotate(-18deg) translateX(-16%)}

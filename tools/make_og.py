@@ -13,9 +13,10 @@ CSS = os.path.join(ROOT, "assets", "style.css")
 OUT = os.path.join(ROOT, "assets", "og")
 
 SHELL = """<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
 <link rel="stylesheet" href="file://{css}">
 <style>
+{fontface}
 html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
 .og{{position:relative;width:1200px;height:630px;background:var(--c);color:#fff;display:flex;align-items:center;gap:64px;padding:0 80px;box-sizing:border-box;overflow:hidden}}
 .og::before{{content:"";position:absolute;inset:0;background:url("file://{pattern}") center/72px 72px}}
@@ -53,6 +54,10 @@ def home_html():
             f'<div class="txt"><p class="kick">A field deck · 15 laws · 4 suits</p><h1>LOTUS</h1>'
             f'<blockquote>Laws of the Universe: the rules that quietly run your life.</blockquote></div></div>')
 
+# offline (no Google Fonts): LOTUS_LITERATA=/path/to/literata-latin-opsz-normal.woff2
+_lf = os.environ.get("LOTUS_LITERATA")
+FONTFACE = ("@font-face{font-family:Literata;font-weight:200 900;src:url(file://%s) format('woff2')}" % _lf) if _lf else ""
+
 async def main():
     from playwright.async_api import async_playwright
     os.makedirs(OUT, exist_ok=True)
@@ -64,8 +69,8 @@ async def main():
         pg = await b.new_page(viewport={"width": 1200, "height": 630})
         for name, body in jobs:
             tmp = os.path.join(OUT, "_tmp.html")
-            open(tmp, "w", encoding="utf-8").write(SHELL.format(css=CSS, pattern=pattern, body=body))
-            await pg.goto("file://" + tmp); await pg.wait_for_timeout(500)
+            open(tmp, "w", encoding="utf-8").write(SHELL.format(css=CSS, pattern=pattern, body=body, fontface=FONTFACE))
+            await pg.goto("file://" + tmp); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(500)
             await pg.screenshot(path=os.path.join(OUT, f"{name}.jpg"), type="jpeg", quality=86)
             print("wrote", name)
         os.remove(tmp)

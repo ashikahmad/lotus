@@ -57,8 +57,8 @@ CA[5] = g(
     '<path class="gd" d="M76 84V36a48 48 0 1 0 45.6 33.2z"></path>'
     '<path class="sk" d="M86 74V26a48 48 0 0 1 45.6 33.2z"></path>'
     '<path class="hl" d="M42 64c6-14 18-22 30-24-10 8-18 14-22 26z"></path>'
-    '<text x="62" y="104" style="fill:#1E2A36;stroke:none;font:700 20px \'Space Grotesk\',sans-serif">80</text>'
-    '<text x="99" y="56" style="fill:#1E2A36;stroke:none;font:700 13px \'Space Grotesk\',sans-serif">20</text>'
+    '<text x="62" y="104" style="fill:#1E2A36;stroke:none;font:700 20px Literata,Georgia,serif">80</text>'
+    '<text x="99" y="56" style="fill:#1E2A36;stroke:none;font:700 13px Literata,Georgia,serif">20</text>'
 )
 
 # 6 Hick — too many doors, one person deciding
@@ -76,10 +76,10 @@ CA[6] = g(
 # 7 Peter — top of the ladder, out of his depth
 CA[7] = g(
     SH(80, 140, 36) +
-    '<path class="br" d="M50 142L58 54h8l-8 88zM110 142L102 54h-8l8 88z"></path>'
+    '<path style="fill:#D29552" d="M50 142L58 54h8l-8 88zM110 142L102 54h-8l8 88z"></path>'
     '<path d="M56 122h48M58 100h44M60 78h40" style="stroke-width:12"></path>'
-    '<path d="M56 122h48M58 100h44M60 78h40" style="stroke:#B9773F;stroke-width:7"></path>'
-    '<path d="M62 58h10M88 58h10" style="stroke-width:12"></path><path d="M62 58h10M88 58h10" style="stroke:#B9773F;stroke-width:7"></path>'
+    '<path d="M56 122h48M58 100h44M60 78h40" style="stroke:#D29552;stroke-width:7"></path>'
+    '<path d="M62 58h10M88 58h10" style="stroke-width:12"></path><path d="M62 58h10M88 58h10" style="stroke:#D29552;stroke-width:7"></path>'
     '<path class="sk" d="M68 48l4-18h16l4 18z"></path><path class="co" d="M80 30l-3 6 3 10 3-10z"></path>'
     '<circle class="cr" cx="80" cy="20" r="10"></circle>'
     '<path d="M74 48l-4 8M86 48l4 8"></path>'
@@ -117,8 +117,8 @@ CA[10] = g(
     '<path d="M34 106C24 50 58 26 70 52S46 92 80 80S104 24 122 46S142 92 126 106" style="stroke-width:10"></path>'
     '<path d="M34 106C24 50 58 26 70 52S46 92 80 80S104 24 122 46S142 92 126 106" style="stroke:#8EC5E8;stroke-width:5" stroke-dasharray="7 6"></path>'
     '<path d="M34 106H126" style="stroke-width:12"></path><path d="M34 106H126" style="stroke:#F4C542;stroke-width:7"></path>'
-    '<path class="co" d="M34 106C30 100 20 94 20 82a14 14 0 0 1 28 0c0 12-10 18-14 24z"></path><circle class="w" cx="34" cy="82" r="7"></circle><text x="34" y="86" text-anchor="middle" style="fill:#1E2A36;stroke:none;font:700 10px \'Space Grotesk\',sans-serif">A</text>'
-    '<path class="co" d="M126 106C122 100 112 94 112 82a14 14 0 0 1 28 0c0 12-10 18-14 24z"></path><circle class="w" cx="126" cy="82" r="7"></circle><text x="126" y="86" text-anchor="middle" style="fill:#1E2A36;stroke:none;font:700 10px \'Space Grotesk\',sans-serif">B</text>'
+    '<path class="co" d="M34 106C30 100 20 94 20 82a14 14 0 0 1 28 0c0 12-10 18-14 24z"></path><circle class="w" cx="34" cy="82" r="7"></circle><text x="34" y="86" text-anchor="middle" style="fill:#1E2A36;stroke:none;font:700 10px Literata,Georgia,serif">A</text>'
+    '<path class="co" d="M126 106C122 100 112 94 112 82a14 14 0 0 1 28 0c0 12-10 18-14 24z"></path><circle class="w" cx="126" cy="82" r="7"></circle><text x="126" y="86" text-anchor="middle" style="fill:#1E2A36;stroke:none;font:700 10px Literata,Georgia,serif">B</text>'
 )
 
 # 11 Chesterton — a fence in the middle of nowhere, and a question

@@ -5,7 +5,7 @@
   color-scheme:light;
   --gold:#F4C542; --coral:#E9785A;
   --time:#B5531F; --think:#2F5D8C; --people:#6B3F99; --luck:#1F7560;
-  --head:Literata,Georgia,serif; --body:Literata,Georgia,serif; --card-head:'Space Grotesk',system-ui,sans-serif; --card-body:Inter,system-ui,sans-serif;
+  --head:Literata,Georgia,serif; --body:Literata,Georgia,serif;
   --radius:18px; --wrap:1200px;
 }
 /* dark theme: follows the device unless the reader picked one with the header toggle */
@@ -436,3 +436,9 @@ h1,h2,h3{font-weight:650;letter-spacing:-.01em}
 .c-ttl{font-size:4cqw;letter-spacing:.06em;white-space:nowrap}
 .c-more{gap:1.4cqw}
 .c-arrow{display:block;width:4.4cqw;height:4.4cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* card details from the design canvas (Dec 2026): concentric corners, a QR tile, medium back titles */
+.c-box{border-radius:2.4cqw}                       /* 6px on a 252px card: 4px inside the 10px border line */
+.c-foot:has(> .c-qr){padding:1.2cqw 1.2cqw 1.2cqw 4.8cqw}
+.c-foot:has(> .c-qr) p{padding:2.8cqw 0}
+.c-qr{padding:.8cqw;background:#fff;border-radius:1.2cqw}  /* 2px white margin, 3px corner, 3px from the box edge */
+.c-name,.c-corner{font-weight:500}

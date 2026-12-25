@@ -6,7 +6,7 @@
     const t = localStorage.getItem('lotus-theme');
     if (t === 'dark' || t === 'light') {
       document.documentElement.dataset.theme = t;
-      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = t === 'dark' ? '#121A23' : '#F4F1EA'; });
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = t === 'dark' ? '#0D1B2A' : '#E6ECEE'; });
     }
   } catch (_) {}
 })();

@@ -42,7 +42,7 @@ def share_button(title, text, url, label="Share", cls="btn btn--ghost btn--sm"):
 # ---------- card faces ----------
 def card_front(law, href=None, flip_back=False):
     c = CATEGORIES[law["cat"]]
-    more = (f'<a class="c-more" href="{href}" data-vt-card>Details<span aria-hidden="true"> →</span></a>' if href else "")
+    more = (f'<a class="c-more" href="{href}" data-vt-card>Details</a>' if href else "")
     back_btn = (f'<button class="c-turn" type="button" data-turn aria-label="Turn {e(law["name"])} face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     return f'''<div class="card card--front" style="--c:{c['color']}">
@@ -63,7 +63,7 @@ def card_back(law):
 
 def cover_card(href=None, flip_back=False):
     chips = "".join(f'<span class="c-chip" style="--c:{CATEGORIES[k]["color"]}">{icon(k)}</span>' for k in CATEGORIES)
-    more = (f'<a class="c-more" href="{href}" data-vt-card>About<span aria-hidden="true"> →</span></a>' if href else "")
+    more = (f'<a class="c-more" href="{href}" data-vt-card>About</a>' if href else "")
     back_btn = ('<button class="c-turn" type="button" data-turn aria-label="Turn the cover face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     foot = (f'<div class="c-box c-foot"><p>Fifteen laws in four suits, and the story behind each.</p>{more}</div>' if href else
@@ -143,8 +143,8 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121A23" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E6ECEE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1B2A" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME} · {SUBTITLE}">
@@ -158,7 +158,7 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css">
 <link rel="expect" href="#main" blocking="render">
 <script src="{up}assets/transitions.js"></script>
@@ -221,38 +221,20 @@ def build_index():
 </li>''')
     site_text = "LOTUS — 15 laws that quietly run your life, as an illustrated card deck."
     body = f'''<main id="main">
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">A field deck · 15 laws · 4 suits</p>
-    <h1>LOTUS<span>Laws of the <em>Universe</em></span></h1>
-    <p class="lede">Fifteen rules that quietly run your life, from Murphy’s toast to Brooks’s overcrowded pot. Turn a card over to meet the law, then open it for the story behind it.</p>
-    <div class="hero-cta">
-      <a class="btn btn--dark" href="#deck">Browse the deck</a>
-      {share_button(f"{SITE_NAME} — {SUBTITLE}", site_text, BASE_URL + "/", "Share the deck", "btn btn--ghost")}
-    </div>
-    <ul class="legend" aria-label="Suits">
-      {''.join(f'<li style="--c:{c["color"]}">{icon(k)}<span>{e(c["name"])}</span></li>' for k, c in CATEGORIES.items())}
-    </ul>
-  </div>
-  <a class="hero-fan" href="about/index.html" data-vt-card aria-label="About LOTUS">
-    <div class="fan-card fan-card--3" aria-hidden="true">{card_back(LAWS[8])}</div>
-    <div class="fan-card fan-card--2" aria-hidden="true">{card_back(LAWS[4])}</div>
-    <div class="fan-card fan-card--1" data-vt-source aria-hidden="true">{cover_card()}</div>
-  </a>
-</section>
-
 <section class="deck" id="deck" aria-labelledby="deck-title">
-  <div class="deck-head">
-    <div>
-      <h2 id="deck-title">The deck</h2>
-      <p>Tap a card to turn it over. Tap <strong>Details</strong> for the full story.</p>
-    </div>
+  <header class="deck-intro">
+    <h1 id="deck-title" class="wordmark">LOTUS</h1>
+    <p class="wordmark-sub">Laws of the Universe</p>
+    <p class="lede">Fifteen rules that quietly run your life, as a deck of cards. Turn a card over to read its law, then open it to see where the law comes from.</p>
+  </header>
+  <div class="deck-bar">
+    <div class="chips" role="group" aria-label="Filter by suit">{''.join(chips)}</div>
     <div class="deck-tools">
       <button class="btn btn--ghost btn--sm" type="button" data-flip-all aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span>Flip all</span></button>
       <button class="btn btn--ghost btn--sm" type="button" data-shuffle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3.5M14 9.5c1-2 2-2.5 3-2.5h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Shuffle</span></button>
+      {share_button(f"{SITE_NAME} — {SUBTITLE}", site_text, BASE_URL + "/", "Share", "btn btn--ghost btn--sm")}
     </div>
   </div>
-  <div class="chips" role="group" aria-label="Filter by suit">{''.join(chips)}</div>
   <p class="sr-only" aria-live="polite" data-status></p>
   <ol class="deck-grid">
 {chr(10).join(items)}
@@ -272,7 +254,7 @@ def build_index():
 PLAY = [("Daily draw", "Pull one card each morning and watch for that law during the day. You’ll be surprised how often it shows up."),
         ("Decision deck", "Stuck on a choice? Draw three cards and ask what each law says about it."),
         ("Name the law", "One person describes a situation from real life; everyone races to name the law behind it.")]
-PLAY_HTML = "\n".join(f'    <article><span class="play-n">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, (t, d) in enumerate(PLAY, 1))
+PLAY_HTML = "\n".join(f'    <article><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in PLAY)
 
 # ---------- shared layout for law pages and the About page ----------
 def pager(prev, nxt):
@@ -283,7 +265,7 @@ def pager(prev, nxt):
         up = "../../laws/" if item is not None else ""
         return (f'<a class="pager-link {cls}" href="{up}{item["slug"]}/index.html" style="--c:{CATEGORIES[item["cat"]]["color"]}">'
                 f'<span class="pager-dir">{label}</span><span class="pager-name"><b>{num(item["n"])}</b> {e(item["name"])}</span></a>')
-    return f'<nav class="pager" aria-label="Other cards">{link(prev, "← Previous", "pager-prev")}{link(nxt, "Next →", "pager-next")}</nav>'
+    return f'<nav class="pager" aria-label="Other cards">{link(prev, "Previous", "pager-prev")}{link(nxt, "Next", "pager-next")}</nav>'
 
 def build_detail(i):
     law = LAWS[i]; c = CATEGORIES[law["cat"]]
@@ -305,8 +287,8 @@ def build_detail(i):
       </div>
     </div>
     <div class="law-head">
-      <a class="back" href="../../index.html#card-{law['slug']}" data-back><span aria-hidden="true">←</span> All cards</a>
-      <p class="eyebrow">No. {num(law['n'])} · {icon(law['cat'])} {e(c['name'])} suit</p>
+      <a class="back" href="../../index.html#card-{law['slug']}" data-back>All cards</a>
+      <p class="law-meta">{icon(law['cat'])}<span>{e(c['name'])} suit, card {law['n']}</span></p>
       <h1>{e(law['name'])}</h1>
       <blockquote class="law-quote"><p>“{e(law['law'])}”</p></blockquote>
       <div class="law-actions">{share_button(law['name'], share_text, law_url(law), "Share this law", "btn btn--light")}</div>
@@ -351,8 +333,8 @@ def build_about():
       </div>
     </div>
     <div class="law-head">
-      <a class="back" href="../index.html#card-about" data-back><span aria-hidden="true">←</span> All cards</a>
-      <p class="eyebrow">{icon('lotus')} The cover card</p>
+      <a class="back" href="../index.html#card-about" data-back>All cards</a>
+      <p class="law-meta">{icon('lotus')}<span>The cover card</span></p>
       <h1>About LOTUS</h1>
       <blockquote class="law-quote"><p>Fifteen laws, razors and principles that quietly run your life, in four suits.</p></blockquote>
       <div class="law-actions">{share_button(f"{SITE_NAME} — {SUBTITLE}", share_text, BASE_URL + "/", "Share the deck", "btn btn--light")}</div>
@@ -390,8 +372,7 @@ def build_print():
                     f'<span class="dl-txt"><strong>{e(t)}</strong><span>{e(d)}{size(path)}</span></span></a>' for path, t, d in dl)
     body = f'''<main id="main" class="print-page">
 <section class="print-hero">
-  <p class="eyebrow">Print &amp; play</p>
-  <h1>Print the deck</h1>
+    <h1>Print the deck</h1>
   <p class="lede">All 16 cards, the cover and 15 laws, ready to print at home or order from a print shop. The QR codes on the fronts open each card’s page on this site.</p>
   <div class="dl-list">{cards}</div>
 </section>

@@ -19,7 +19,7 @@
     const dark = effective() === 'dark';
     if (themeBtn) themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-      m.content = rootEl.dataset.theme ? (dark ? '#121A23' : '#F4F1EA') : (m.media.includes('dark') ? '#121A23' : '#F4F1EA');
+      m.content = rootEl.dataset.theme ? (dark ? '#0D1B2A' : '#E6ECEE') : (m.media.includes('dark') ? '#0D1B2A' : '#E6ECEE');
     });
   }
   function setTheme(next) {

@@ -83,6 +83,53 @@ def cover_back():
   <div class="c-corner c-corner--b"><span></span>{icon('lotus')}</div>
 </div>'''
 
+# ---------- print versions ----------
+def qr_svg(url, label):
+    try:
+        import qrcode
+    except ImportError:
+        sys.exit("The print page needs the qrcode package:  pip install qrcode")
+    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(url); q.make(fit=True)
+    m = q.get_matrix(); n = len(m)
+    d = "".join(f"M{x} {y}h1v1h-1z" for y, row in enumerate(m) for x, v in enumerate(row) if v)
+    return (f'<svg class="c-qr" viewBox="-1 -1 {n+2} {n+2}" role="img" aria-label="QR code: {e(label)} page">'
+            f'<rect x="-1" y="-1" width="{n+2}" height="{n+2}" fill="#fff"/><path fill="#1B1B1B" d="{d}"/></svg>')
+
+def card_front_print(law):
+    c = CATEGORIES[law["cat"]]
+    return f'''<div class="card card--front card--print" style="--c:{c['color']}">
+  <div class="c-top"><span class="c-num">{num(law['n'])}</span><span class="c-ttl">{e(law['name'])}</span>{icon(law['cat'])}</div>
+  <p class="c-box c-law">{e(law['card_law'])}</p>
+  <svg class="c-art" viewBox="0 0 160 160" aria-hidden="true">{art(law)}</svg>
+  <div class="c-box c-foot"><p>{e(law['short'])}</p>{qr_svg(f"{BASE_URL}/{law['n']}/", law['name'])}</div>
+</div>'''
+
+def print_faces():
+    """Front and back of every card, in deck order: the cover first, then the 15 laws."""
+    faces = [("00-cover", cover_card().replace('class="card ', 'class="card card--print ', 1), cover_back().replace('class="card ', 'class="card card--print ', 1))]
+    for l in LAWS:
+        faces.append((f"{l['n']:02d}-{l['slug']}", card_front_print(l), card_back(l).replace('class="card ', 'class="card card--print ', 1)))
+    return faces
+
+def print_sheets():
+    """Sheets of 3×3 cards: front sheet, then its back sheet with each row mirrored (flip on the long edge)."""
+    faces = print_faces(); out = []
+    for start in range(0, len(faces), 9):
+        chunk = faces[start:start + 9] + [None] * (9 - len(faces[start:start + 9]))
+        fronts = [f[1] if f else "" for f in chunk]
+        backs = []
+        for r in range(3):
+            row = chunk[r * 3:r * 3 + 3]
+            backs += [f[2] if f else "" for f in reversed(row)]
+        out.append(("Fronts", fronts)); out.append(("Backs", backs))
+    marks = "".join(f'<i class="mk mk-v" style="--i:{i}"></i>' for i in range(4)) + "".join(f'<i class="mk mk-h" style="--i:{i}"></i>' for i in range(4))
+    html_out = []
+    for k, (side, cells) in enumerate(out, 1):
+        cells_html = "".join(f'<div class="cell">{c}</div>' for c in cells)
+        html_out.append(f'<section class="sheet" aria-label="Sheet {k} of {len(out)}: {side.lower()}"><div class="sheet-grid">{cells_html}</div>{marks}'
+                        f'<p class="sheet-label">LOTUS · sheet {k} of {len(out)} · {side.lower()}{" · flip on the long edge" if side == "Backs" else ""}</p></section>')
+    return "".join(html_out)
+
 # ---------- page shell ----------
 def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg", share=None, absolute=False):
     up = BASE_PATH if absolute else "../" * depth
@@ -120,14 +167,14 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <a class="brand" href="{up}index.html">{icon('lotus', 'brand-mark')}<span class="brand-name">{SITE_NAME}</span><span class="brand-sub">{SUBTITLE}</span></a>
-  <nav class="site-nav" aria-label="Site"><a href="{up}index.html#deck">The deck</a><a href="{up}about/index.html">About</a>
+  <nav class="site-nav" aria-label="Site"><a href="{up}index.html#deck">The deck</a><a href="{up}about/index.html">About</a><a class="nav-print" href="{up}print/index.html">Print</a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     {share_button(share[0], share[1], share[2], "Share", "nav-share")}</nav>
 </header>
 {body}
 <footer class="site-foot">
   <p><strong>{SITE_NAME}</strong> · {SUBTITLE}. A field deck of 15 laws, razors and principles in 4 suits.</p>
-  <p>Illustrations and text made for this deck. Sources are listed on each card’s page.</p>
+  <p>Illustrations and text made for this deck. Sources are listed on each card’s page. <a href="{up}print/index.html">Print the deck</a>.</p>
 </footer>
 <div class="share-menu" id="share-menu" role="dialog" aria-modal="false" aria-labelledby="share-title" hidden>
   <p class="share-title" id="share-title">Share</p>
@@ -322,7 +369,7 @@ def build_about():
     <section class="use"><h2>Ways to play</h2><ul>{play}</ul></section>
   </article>
   <aside class="law-aside">
-    <div class="panel"><h2>The printed deck</h2><p class="original">16 poker-size cards (63 × 88 mm): this cover plus 15 laws. Every QR code points to a short link such as <code>/lotus/1/</code>, which opens that card’s page.</p></div>
+    <div class="panel"><h2>The printed deck</h2><p class="original">16 poker-size cards (63 × 88 mm): this cover plus 15 laws. Every QR code points to a short link such as <code>/lotus/1/</code>, which opens that card’s page.</p><p class="original" style="margin-top:12px"><a href="../print/index.html">Print it yourself →</a></p></div>
     <div class="panel"><h2>Start reading</h2><ul class="related"><li><a href="../laws/murphys-law/index.html" style="--c:{CATEGORIES['luck']['color']}"><span>01</span>Murphy’s Law</a></li></ul></div>
   </aside>
 </div>
@@ -331,6 +378,57 @@ def build_about():
 </main>'''
     return page(f"About — {SITE_NAME}", "What LOTUS is, its four suits, and ways to play with the deck.", body, 1, "detail about-page",
                 path="about/", og_image="og/home.jpg", share=(f"{SITE_NAME} — {SUBTITLE}", share_text, BASE_URL + "/"))
+
+def build_print():
+    def size(rel):
+        p = os.path.join(ROOT, rel)
+        return f" · {os.path.getsize(p) / 1048576:.1f} MB" if os.path.exists(p) else ""
+    dl = [("assets/print/lotus-a4.pdf", "A4 PDF", "For home printing on A4 paper. 4 pages: fronts and backs of 16 cards, with crop marks."),
+          ("assets/print/lotus-letter.pdf", "US Letter PDF", "The same sheets laid out for US Letter paper."),
+          ("assets/print/lotus-print-shop.zip", "Print-shop pack (ZIP)", "All 32 card faces as 300 dpi PNG images with 3 mm bleed, for print-on-demand services.")]
+    cards = "".join(f'<a class="dl" href="../{path}" download><span class="dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>'
+                    f'<span class="dl-txt"><strong>{e(t)}</strong><span>{e(d)}{size(path)}</span></span></a>' for path, t, d in dl)
+    body = f'''<main id="main" class="print-page">
+<section class="print-hero">
+  <p class="eyebrow">Print &amp; play</p>
+  <h1>Print the deck</h1>
+  <p class="lede">All 16 cards, the cover and 15 laws, ready to print at home or order from a print shop. The QR codes on the fronts open each card’s page on this site.</p>
+  <div class="dl-list">{cards}</div>
+</section>
+
+<section class="print-how" aria-labelledby="how-title">
+  <div class="how-steps">
+    <h2 id="how-title">Printing at home</h2>
+    <ol>
+      <li><strong>Use thick paper.</strong> 250–300 gsm card stock feels like a real deck. Ordinary paper works for a test run.</li>
+      <li><strong>Print double-sided, flipping on the long edge,</strong> at <strong>100% / actual size</strong>. “Fit to page” shrinks the cards.</li>
+      <li><strong>Check one sheet first.</strong> Hold it to the light: fronts and backs should line up. If your printer shifts them, print fronts and backs separately and feed the paper back in.</li>
+      <li><strong>Cut along the crop marks.</strong> A paper trimmer gives the straightest edges; a corner rounder makes them feel finished.</li>
+    </ol>
+  </div>
+  <aside class="panel how-spec">
+    <h2>Card size</h2>
+    <p class="original">63 × 88 mm (poker size). Nine cards per sheet; 16 cards fit on 2 sheets, front and back.</p>
+    <h2 class="panel-sub">For print shops</h2>
+    <p class="original">Each image is 69 × 94 mm including 3 mm bleed on every side. Keep text inside 4 mm of the trim. Name the files by card number to keep fronts and backs paired.</p>
+  </aside>
+</section>
+
+<section class="print-preview" aria-labelledby="pv-title">
+  <div class="pv-head">
+    <h2 id="pv-title">Preview the sheets</h2>
+    <div class="pv-tools">
+      <div class="seg" role="group" aria-label="Paper size">
+        <button type="button" data-paper="a4" aria-pressed="true">A4</button><button type="button" data-paper="letter" aria-pressed="false">US Letter</button>
+      </div>
+      <button class="btn btn--dark btn--sm" type="button" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span>Print this page</span></button>
+    </div>
+  </div>
+  <div class="sheets" data-sheets>{print_sheets()}</div>
+</section>
+</main>'''
+    return page(f"Print the deck — {SITE_NAME}", "Download LOTUS as printable PDFs (A4 or US Letter) or 300 dpi images for print shops.",
+                body, 1, "print-body", path="print/", og_image="og/home.jpg")
 
 def write(rel, text):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -341,6 +439,7 @@ if __name__ == "__main__":
     for i, law in enumerate(LAWS):
         write(f"laws/{law['slug']}/index.html", build_detail(i))
     write("about/index.html", build_about())
+    write("print/index.html", build_print())
     for law in LAWS:  # short links used by the printed QR codes: /lotus/1/ → /lotus/laws/murphys-law/
         target = f"../laws/{law['slug']}/"
         write(f"{law['n']}/index.html", f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(law['name'])} — {SITE_NAME}</title>
@@ -349,4 +448,4 @@ if __name__ == "__main__":
     write("404.html", page(f"Not found — {SITE_NAME}", "Page not found",
           f'<main id="main" class="nf"><p class="eyebrow">Error 404</p><h1>Murphy strikes again.</h1><p>This page doesn’t exist. <a href="{BASE_PATH}">Back to the deck</a>.</p></main>',
           0, "nf-page", path="404.html", absolute=True))
-    print("built", 3 + len(LAWS), "pages")
+    print("built", 4 + len(LAWS), "pages")

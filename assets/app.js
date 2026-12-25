@@ -100,6 +100,33 @@
   addEventListener('resize', () => closeMenu(false));
   addEventListener('scroll', () => closeMenu(false), { passive: true });
 
+  /* ---------------- print page ---------------- */
+  const sheets = document.querySelector('[data-sheets]');
+  if (sheets) {
+    // Wrap each sheet in a frame and scale it to the frame's width; real millimetres stay for printing.
+    sheets.querySelectorAll('.sheet').forEach((sh) => { const f = document.createElement('div'); f.className = 'sheet-frame'; sh.before(f); f.appendChild(sh); });
+    const fit = () => sheets.querySelectorAll('.sheet-frame').forEach((f) => {
+      const sh = f.firstElementChild; sh.style.transform = 'none';
+      const k = f.clientWidth / sh.offsetWidth;
+      sh.style.transform = `scale(${k})`; f.style.height = sh.offsetHeight * k + 'px';
+    });
+    new ResizeObserver(fit).observe(sheets);
+    let pageStyle = document.createElement('style'); document.head.appendChild(pageStyle);
+    function setPaper(p) {
+      sheets.classList.toggle('paper-letter', p === 'letter');
+      pageStyle.textContent = `@media print{@page{size:${p === 'letter' ? 'letter' : 'A4'};margin:0}}`;
+      document.querySelectorAll('[data-paper]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paper === p)));
+      fit();
+    }
+    document.querySelectorAll('[data-paper]').forEach((b) => b.addEventListener('click', () => setPaper(b.dataset.paper)));
+    const q = new URLSearchParams(location.search).get('paper');
+    setPaper(q === 'letter' ? 'letter' : 'a4');
+    const pb = document.querySelector('[data-print]');
+    if (pb) pb.addEventListener('click', () => window.print());
+    addEventListener('beforeprint', () => sheets.querySelectorAll('.sheet').forEach((sh) => { sh.style.transform = 'none'; }));
+    addEventListener('afterprint', fit);
+  }
+
   /* ---------------- the deck ---------------- */
   const grid = document.querySelector('.deck-grid');
   if (!grid) return;

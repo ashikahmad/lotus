@@ -346,3 +346,55 @@ html:active-view-transition-type(law-to-law)::view-transition-new(law-card){anim
 /* phones: keep the header on one line (the logo already leads to the deck) */
 @media (max-width:560px){.site-nav a[href$="#deck"]{display:none}.site-head{gap:8px}}
 @media (max-width:360px){.site-nav a{display:none}.brand-name{font-size:18px}}
+
+/* ---------- print page ---------- */
+.nav-print{}
+@media (max-width:720px){.site-nav .nav-print{display:none}}
+.print-page{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.print-hero{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px)}
+.print-hero h1{font-size:clamp(44px,7vw,80px)}
+.dl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:32px}
+.dl{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
+.dl:hover{transform:translateY(-2px);border-color:var(--ink)}
+.dl-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--gold);color:#1E2A36}
+.dl-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl-txt{display:grid;gap:4px}
+.dl-txt strong{font:700 18px/1.2 var(--head)}
+.dl-txt span{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.print-how{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:flex-start;margin-top:clamp(24px,4vw,40px)}
+.how-steps{flex:999 1 520px;min-width:0}
+.how-steps h2,.pv-head h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.how-steps ol{margin:0;padding-left:1.3em;display:grid;gap:12px;color:var(--ink-2);font-size:17px}
+.how-steps ol strong{color:var(--ink)}
+.how-spec{flex:1 1 280px}
+.print-preview{margin-top:clamp(48px,7vw,80px)}
+.pv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:20px}
+.pv-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface)}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 14px var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+/* the sheets: real millimetres; on screen they're scaled down to fit (see app.js) */
+.sheets{--pw:210mm;--ph:297mm;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.sheets.paper-letter{--pw:215.9mm;--ph:279.4mm}
+.sheet-frame{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fff}
+.sheet{position:relative;width:var(--pw);height:var(--ph);background:#fff;color:#1B1B1B;transform-origin:0 0}
+.sheet-grid{position:absolute;left:calc((var(--pw) - 189mm)/2);top:calc((var(--ph) - 264mm)/2);display:grid;grid-template-columns:repeat(3,63mm);grid-auto-rows:88mm}
+.cell{width:63mm;height:88mm;container-type:inline-size;overflow:hidden}
+.card--print{border-radius:0;box-shadow:none!important}
+.card--print::after{inset:4mm;border-radius:2.5mm}
+.c-qr{flex:none;width:22cqw;height:22cqw;border-radius:1cqw}
+.mk{position:absolute;background:#555}
+.mk-v{width:.2mm;height:5mm;left:calc((var(--pw) - 189mm)/2 + var(--i) * 63mm - .1mm);top:calc((var(--ph) - 264mm)/2 - 6mm);box-shadow:0 calc(264mm + 7mm) 0 #555}
+.mk-h{height:.2mm;width:5mm;top:calc((var(--ph) - 264mm)/2 + var(--i) * 88mm - .1mm);left:calc((var(--pw) - 189mm)/2 - 6mm);box-shadow:calc(189mm + 7mm) 0 0 #555}
+.sheet-label{position:absolute;left:0;right:0;bottom:3mm;text-align:center;font:500 2.6mm/1 var(--body);color:#888}
+.paper-letter .sheet-label{bottom:1.5mm}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  body>*:not(main),.print-hero,.print-how,.pv-head,.skip{display:none!important}
+  .print-page,.print-preview{max-width:none;margin:0;padding:0}
+  .sheets{display:block}
+  .sheet-frame{box-shadow:none;border-radius:0;overflow:visible;width:auto!important;height:auto!important}
+  .sheet{transform:none!important;break-after:page;page-break-after:always}
+  .card,.card::before,.c-box,.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

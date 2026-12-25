@@ -91,7 +91,7 @@ p{margin:0}
 
 /* flip mechanics */
 .flip{container-type:inline-size;perspective:1400px;aspect-ratio:63/88}
-.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .flip.is-flipped .flip-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face--front{transform:rotateY(180deg)}
@@ -224,7 +224,7 @@ p{margin:0}
 .original code{font-size:13px;background:var(--paper);padding:1px 5px;border-radius:5px}
 .panel-sub{margin-top:20px}
 .suits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
-.suit{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 18px}
+.suit{background:color-mix(in srgb,var(--c) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:14px;padding:16px 18px}
 .suit h3{display:flex;align-items:center;gap:8px;font-size:18px;margin-bottom:8px}
 .suit h3 .ci{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--c);stroke:#fff}
 .about .law-quote p{font-size:clamp(20px,2.2vw,26px)}
@@ -398,3 +398,27 @@ html:active-view-transition-type(law-to-law)::view-transition-new(law-card){anim
   .sheet{transform:none!important;break-after:page;page-break-after:always}
   .card,.card::before,.c-box,.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ================= impeccable polish =================
+   Refinement of the current look: same palette, fonts and layout. */
+/* browser surfaces themed from the palette */
+::selection{background:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--ink)}
+html{accent-color:var(--ink);scrollbar-color:color-mix(in srgb,var(--ink) 35%,transparent) transparent}
+a{text-underline-offset:.2em;text-decoration-thickness:1px}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.c-num,.related span,.pager-name b{font-variant-numeric:tabular-nums}
+/* reading measure under 80 characters */
+.law-article{max-width:62ch}
+/* about: clearer type steps (body 18 → h3 21 → h2 30), suit groups tinted instead of a coloured bar on a rounded box */
+.panel h2{font:700 19px/1.25 var(--head);letter-spacing:0;text-transform:none;color:var(--ink)}
+.suit{border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.suit h3{font-size:21px}
+/* print sheets: captions readable */
+.sheet-label{color:#555}
+/* first screen: on desktop the deck starts closer to the fold; on phones the fan is smaller so the deck comes sooner */
+.hero{padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(24px,4vw,48px)}
+@media (max-width:600px){.hero-fan{max-width:260px}.hero{gap:20px}}
+.pager-dir,.share-title{text-transform:none;letter-spacing:0}
+.pager-dir{font:600 15px/1.2 var(--body)}
+.share-title{font:700 15px/1.2 var(--head);color:var(--ink)}

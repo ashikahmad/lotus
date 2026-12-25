@@ -223,7 +223,6 @@ def build_index():
     body = f'''<main id="main">
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">A field deck · 15 laws · 4 suits</p>
     <h1>LOTUS<span>Laws of the <em>Universe</em></span></h1>
     <p class="lede">Fifteen rules that quietly run your life, from Murphy’s toast to Brooks’s overcrowded pot. Turn a card over to meet the law, then open it for the story behind it.</p>
     <div class="hero-cta">
@@ -306,7 +305,6 @@ def build_detail(i):
     </div>
     <div class="law-head">
       <a class="back" href="../../index.html#card-{law['slug']}" data-back><span aria-hidden="true">←</span> All cards</a>
-      <p class="eyebrow">No. {num(law['n'])} · {icon(law['cat'])} {e(c['name'])} suit</p>
       <h1>{e(law['name'])}</h1>
       <blockquote class="law-quote"><p>“{e(law['law'])}”</p></blockquote>
       <div class="law-actions">{share_button(law['name'], share_text, law_url(law), "Share this law", "btn btn--light")}</div>
@@ -352,7 +350,6 @@ def build_about():
     </div>
     <div class="law-head">
       <a class="back" href="../index.html#card-about" data-back><span aria-hidden="true">←</span> All cards</a>
-      <p class="eyebrow">{icon('lotus')} The cover card</p>
       <h1>About LOTUS</h1>
       <blockquote class="law-quote"><p>Fifteen laws, razors and principles that quietly run your life, in four suits.</p></blockquote>
       <div class="law-actions">{share_button(f"{SITE_NAME} — {SUBTITLE}", share_text, BASE_URL + "/", "Share the deck", "btn btn--light")}</div>
@@ -390,7 +387,6 @@ def build_print():
                     f'<span class="dl-txt"><strong>{e(t)}</strong><span>{e(d)}{size(path)}</span></span></a>' for path, t, d in dl)
     body = f'''<main id="main" class="print-page">
 <section class="print-hero">
-  <p class="eyebrow">Print &amp; play</p>
   <h1>Print the deck</h1>
   <p class="lede">All 16 cards, the cover and 15 laws, ready to print at home or order from a print shop. The QR codes on the fronts open each card’s page on this site.</p>
   <div class="dl-list">{cards}</div>
@@ -446,6 +442,6 @@ if __name__ == "__main__":
 <meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{law_url(law)}"><script>location.replace("{target}")</script></head>
 <body><p><a href="{target}">{e(law['name'])}</a></p></body></html>''')
     write("404.html", page(f"Not found — {SITE_NAME}", "Page not found",
-          f'<main id="main" class="nf"><p class="eyebrow">Error 404</p><h1>Murphy strikes again.</h1><p>This page doesn’t exist. <a href="{BASE_PATH}">Back to the deck</a>.</p></main>',
+          f'<main id="main" class="nf"><h1>Murphy strikes again.</h1><p>This page doesn’t exist. <a href="{BASE_PATH}">Back to the deck</a>.</p></main>',
           0, "nf-page", path="404.html", absolute=True))
     print("built", 4 + len(LAWS), "pages")

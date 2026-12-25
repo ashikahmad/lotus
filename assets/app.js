@@ -10,6 +10,32 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
   }
 
+  /* ---------------- theme ---------------- */
+  const rootEl = document.documentElement;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const effective = () => rootEl.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+  function paintThemeUi() {
+    const dark = effective() === 'dark';
+    if (themeBtn) themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.content = rootEl.dataset.theme ? (dark ? '#121A23' : '#F4F1EA') : (m.media.includes('dark') ? '#121A23' : '#F4F1EA');
+    });
+  }
+  function setTheme(next) {
+    const system = systemDark.matches ? 'dark' : 'light';
+    const apply = () => {
+      // Picking the device's own theme goes back to following the device.
+      if (next === system) { delete rootEl.dataset.theme; try { localStorage.removeItem('lotus-theme'); } catch (_) {} }
+      else { rootEl.dataset.theme = next; try { localStorage.setItem('lotus-theme', next); } catch (_) {} }
+      paintThemeUi();
+    };
+    if (document.startViewTransition && !reduceMotion()) document.startViewTransition(apply); else apply();
+  }
+  if (themeBtn) themeBtn.addEventListener('click', () => setTheme(effective() === 'dark' ? 'light' : 'dark'));
+  systemDark.addEventListener('change', paintThemeUi);
+  paintThemeUi();
+
   /* ---------------- sharing ---------------- */
   const menu = document.getElementById('share-menu');
   let current = null, opener = null;

@@ -96,7 +96,8 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#1E2A36">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A23" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_NAME} · {SUBTITLE}">
@@ -120,6 +121,7 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <header class="site-head">
   <a class="brand" href="{up}index.html">{icon('lotus', 'brand-mark')}<span class="brand-name">{SITE_NAME}</span><span class="brand-sub">{SUBTITLE}</span></a>
   <nav class="site-nav" aria-label="Site"><a href="{up}index.html#deck">The deck</a><a href="{up}about/index.html">About</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     {share_button(share[0], share[1], share[2], "Share", "nav-share")}</nav>
 </header>
 {body}

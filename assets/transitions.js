@@ -1,5 +1,16 @@
 // LOTUS — page-to-page transitions (cross-document View Transitions).
 // Loaded in <head> without defer so the pagereveal listener is ready before the first frame.
+// Theme first, before anything paints: a stored choice wins, otherwise the device setting applies (via CSS).
+(function () {
+  try {
+    const t = localStorage.getItem('lotus-theme');
+    if (t === 'dark' || t === 'light') {
+      document.documentElement.dataset.theme = t;
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = t === 'dark' ? '#121A23' : '#F4F1EA'; });
+    }
+  } catch (_) {}
+})();
+
 (function () {
   // "Card pages" are the law pages and the About page (the cover card's page).
   const cardSlug = (u) => { const m = /\/(?:laws\/([^/]+)|(about))\//.exec(u || ''); return m && (m[1] || m[2]); };

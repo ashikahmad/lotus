@@ -5,7 +5,7 @@
   color-scheme:light;
   --gold:#F4C542; --coral:#E9785A;
   --time:#B5531F; --think:#2F5D8C; --people:#6B3F99; --luck:#1F7560;
-  --head:'Space Grotesk',system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+  --head:Literata,Georgia,serif; --body:Literata,Georgia,serif; --card-head:'Space Grotesk',system-ui,sans-serif; --card-body:Inter,system-ui,sans-serif;
   --radius:18px; --wrap:1200px;
 }
 /* dark theme: follows the device unless the reader picked one with the header toggle */
@@ -422,3 +422,10 @@ p,li{text-wrap:pretty}
 .pager-dir,.share-title{text-transform:none;letter-spacing:0}
 .pager-dir{font:600 15px/1.2 var(--body)}
 .share-title{font:700 15px/1.2 var(--head);color:var(--ink)}
+
+/* ================= impeccable typeset: Literata for the site, cards keep their printed faces ================= */
+.card{--head:var(--card-head);--body:var(--card-body)}
+body{font-optical-sizing:auto;font-size:17px;line-height:1.62}
+h1,h2,h3{font-weight:650;letter-spacing:-.01em}
+.brand-name{font-weight:700;letter-spacing:.12em}
+.btn,.chip,.site-nav a{font-weight:600;letter-spacing:.005em}

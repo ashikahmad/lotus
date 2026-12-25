@@ -272,35 +272,35 @@ p{margin:0}
 @keyframes vt-rise-in{from{opacity:0;transform:translateY(16px)}}
 @keyframes vt-sink-out{to{opacity:0;transform:translateY(10px)}}
 :root{--vt-ease:cubic-bezier(.22,1,.36,1);--vt-ease-in:cubic-bezier(.55,0,.75,.2)}
-::view-transition-group(*){animation-duration:.4s;animation-timing-function:var(--vt-ease)}
+::view-transition-group(*){animation-duration:.2s;animation-timing-function:var(--vt-ease)}
 /* the travelling card: always on top */
-::view-transition-group(law-card){animation-duration:.66s;z-index:10}
+::view-transition-group(law-card){animation-duration:.33s;z-index:10}
 /* the deck's card shows a Details button and the page's card doesn't: crossfade them during the flight */
 /* opening: the deck stays put underneath, the band wipes down, the text rises in after the card lands */
 html:active-view-transition-type(to-detail)::view-transition-old(root){animation:none}
-html:active-view-transition-type(to-detail)::view-transition-new(root){animation:vt-fade-in .28s .08s ease both}
-html:active-view-transition-type(to-detail)::view-transition-new(law-hero){animation:vt-wipe-in .6s .04s var(--vt-ease) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-head){animation:vt-rise-in .5s .38s var(--vt-ease) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-s1){animation:vt-rise-in .5s .5s var(--vt-ease) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-aside){animation:vt-rise-in .5s .56s var(--vt-ease) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-s2){animation:vt-rise-in .5s .62s var(--vt-ease) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-s3){animation:vt-rise-in .5s .7s var(--vt-ease) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-pager){animation:vt-rise-in .5s .78s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(root){animation:vt-fade-in .14s .04s ease both}
+html:active-view-transition-type(to-detail)::view-transition-new(law-hero){animation:vt-wipe-in .3s .02s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-head){animation:vt-rise-in .25s .19s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-s1){animation:vt-rise-in .25s .25s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-aside){animation:vt-rise-in .25s .28s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-s2){animation:vt-rise-in .25s .31s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-s3){animation:vt-rise-in .25s .35s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-pager){animation:vt-rise-in .25s .39s var(--vt-ease) both}
 /* closing: text sinks away, the band wipes up, the card flies home, the deck fades back */
 html:active-view-transition-type(to-deck)::view-transition-old(t-pager),
 html:active-view-transition-type(to-deck)::view-transition-old(t-s3),
 html:active-view-transition-type(to-deck)::view-transition-old(t-s2),
 html:active-view-transition-type(to-deck)::view-transition-old(t-aside),
-html:active-view-transition-type(to-deck)::view-transition-old(t-s1){animation:vt-sink-out .18s var(--vt-ease-in) both}
-html:active-view-transition-type(to-deck)::view-transition-old(t-head){animation:vt-sink-out .18s .02s var(--vt-ease-in) both}
-html:active-view-transition-type(to-deck)::view-transition-old(law-hero){animation:vt-wipe-out .34s .06s var(--vt-ease) both,vt-fade-out .34s .06s ease-in both}
-html:active-view-transition-type(to-deck)::view-transition-group(law-card){animation-delay:.1s;animation-duration:.7s}
-html:active-view-transition-type(to-deck)::view-transition-old(root){animation:vt-fade-out .28s .16s ease both}
-html:active-view-transition-type(to-deck)::view-transition-new(root){animation:vt-fade-in .3s .16s ease both}
+html:active-view-transition-type(to-deck)::view-transition-old(t-s1){animation:vt-sink-out .09s var(--vt-ease-in) both}
+html:active-view-transition-type(to-deck)::view-transition-old(t-head){animation:vt-sink-out .09s .01s var(--vt-ease-in) both}
+html:active-view-transition-type(to-deck)::view-transition-old(law-hero){animation:vt-wipe-out .17s .03s var(--vt-ease) both,vt-fade-out .17s .03s ease-in both}
+html:active-view-transition-type(to-deck)::view-transition-group(law-card){animation-delay:.05s;animation-duration:.35s}
+html:active-view-transition-type(to-deck)::view-transition-old(root){animation:vt-fade-out .14s .08s ease both}
+html:active-view-transition-type(to-deck)::view-transition-new(root){animation:vt-fade-in .15s .08s ease both}
 /* previous/next: quick crossfade, card swaps in place */
-html:active-view-transition-type(law-to-law)::view-transition-group(*){animation-duration:.32s}
-html:active-view-transition-type(law-to-law)::view-transition-old(law-card){animation:vt-fade-out .2s ease both;opacity:1}
-html:active-view-transition-type(law-to-law)::view-transition-new(law-card){animation:vt-fade-in .28s .06s ease both}
+html:active-view-transition-type(law-to-law)::view-transition-group(*){animation-duration:.16s}
+html:active-view-transition-type(law-to-law)::view-transition-old(law-card){animation:vt-fade-out .1s ease both;opacity:1}
+html:active-view-transition-type(law-to-law)::view-transition-new(law-card){animation:vt-fade-in .14s .03s ease both}
 /* deck reflow on phones (a face-up card widening to the full row) */
 ::view-transition-group(.deck-slot){animation-duration:.42s;animation-timing-function:var(--vt-ease)}
 /* browsers without cross-page transitions: a gentle staggered entrance on card pages */

@@ -156,9 +156,7 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="preload" href="{up}assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
 <link rel="expect" href="#main" blocking="render">
 <script src="{up}assets/transitions.js"></script>
@@ -274,13 +272,13 @@ PLAY = [("Daily draw", "Pull one card each morning and watch for that law during
 PLAY_HTML = "\n".join(f'    <article><span class="play-n">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, (t, d) in enumerate(PLAY, 1))
 
 # ---------- shared layout for law pages and the About page ----------
-def pager(prev, nxt):
+def pager(prev, nxt, up="../../"):
+    """Previous/next links; `up` is the path from the page back to the site root."""
     def link(item, label, cls):
         if item is COVER:
-            return (f'<a class="pager-link {cls}" href="../../about/index.html" style="--c:{COVER["color"]}">'
+            return (f'<a class="pager-link {cls}" href="{up}about/index.html" style="--c:{COVER["color"]}">'
                     f'<span class="pager-dir">{label}</span><span class="pager-name">{icon("lotus")} About LOTUS</span></a>')
-        up = "../../laws/" if item is not None else ""
-        return (f'<a class="pager-link {cls}" href="{up}{item["slug"]}/index.html" style="--c:{CATEGORIES[item["cat"]]["color"]}">'
+        return (f'<a class="pager-link {cls}" href="{up}laws/{item["slug"]}/index.html" style="--c:{CATEGORIES[item["cat"]]["color"]}">'
                 f'<span class="pager-dir">{label}</span><span class="pager-name"><b>{num(item["n"])}</b> {e(item["name"])}</span></a>')
     return f'<nav class="pager" aria-label="Other cards">{link(prev, "← Previous", "pager-prev")}{link(nxt, "Next →", "pager-next")}</nav>'
 
@@ -371,7 +369,7 @@ def build_about():
   </aside>
 </div>
 
-{pager(LAWS[-1], LAWS[0]).replace('href="../../laws/', 'href="../laws/')}
+{pager(LAWS[-1], LAWS[0], up="../")}
 </main>'''
     return page(f"About — {SITE_NAME}", "What LOTUS is, its four suits, and ways to play with the deck.", body, 1, "detail about-page",
                 path="about/", og_image="og/home.jpg", share=(f"{SITE_NAME} — {SUBTITLE}", share_text, BASE_URL + "/"))

@@ -49,7 +49,11 @@
     if (to && !here) {
       vt.types.add('to-detail');
       const el = sourceFor(to);
-      if (el) { el.style.viewTransitionName = 'law-card'; vt.finished.finally(() => { el.style.viewTransitionName = ''; }); }
+      if (el) {
+        // Snapshot a flat, front-only card: some engines (WebKit) draw both 3D faces in transition snapshots.
+        el.classList.add('vt-flat'); el.style.viewTransitionName = 'law-card';
+        vt.finished.finally(() => { el.style.viewTransitionName = ''; el.classList.remove('vt-flat'); });
+      }
     } else if (here && !to) {
       vt.types.add('to-deck');
     } else if (here && to) {
@@ -66,12 +70,12 @@
     if (!flip) return;
     const inner = flip.querySelector('.flip-inner');
     inner.style.transition = 'none';
-    flip.classList.add('is-flipped');
+    flip.classList.add('is-flipped', 'vt-flat');   // flat and front-only while the transition snapshots it (see pageswap)
     if (narrow()) item.classList.add('is-open');
     flip.querySelector('.face--back').inert = true;
     flip.querySelector('.face--front').inert = false;
     item.scrollIntoView({ block: 'center' });
-    const done = () => { flip.style.viewTransitionName = ''; requestAnimationFrame(() => requestAnimationFrame(() => { inner.style.transition = ''; })); };
+    const done = () => { flip.style.viewTransitionName = ''; flip.classList.remove('vt-flat'); requestAnimationFrame(() => requestAnimationFrame(() => { inner.style.transition = ''; })); };
     if (vt) { flip.style.viewTransitionName = 'law-card'; vt.finished.finally(done); } else done();
   }
 

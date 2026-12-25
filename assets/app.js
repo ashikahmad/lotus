@@ -169,7 +169,7 @@
     const keyboard = ev.detail === 0;
     if (flip.classList.contains('is-flipped')) {         // tap a face-up card: turn it back
       if (pending) pending.cards = pending.cards.filter((f) => f !== flip);
-      const vt = withReflow(() => setFlipped(flip, false, keyboard));
+      withReflow(() => setFlipped(flip, false, keyboard));
       return;
     }
     const others = allMode ? [] : [...grid.querySelectorAll('.flip.is-flipped')].filter((f) => f !== flip);

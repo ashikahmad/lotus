@@ -6,9 +6,6 @@
 Needs Playwright with Chromium and a local web server for the PDFs:
     pip install playwright qrcode && playwright install chromium
     python3 tools/build.py && python3 tools/make_print.py && python3 tools/build.py   # (rebuild shows file sizes)
-
-Offline (no Google Fonts), point LOTUS_LITERATA at a local Literata variable .woff2
-(e.g. @fontsource-variable/literata, files/literata-latin-opsz-normal.woff2).
 """
 import asyncio, os, sys, threading, zipfile, io, functools, http.server
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,7 +18,6 @@ PX_PER_MM = 96 / 25.4
 DPI = 300
 
 BLEED_PAGE = """<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <style>
 html,body{margin:0;background:#fff}
@@ -29,10 +25,6 @@ html,body{margin:0;background:#fff}
 .bleed::before{content:"";position:absolute;inset:0;background:url("/assets/pattern.svg") center/11.97mm 11.97mm}
 .bleed .cell{position:relative}
 </style></head><body><div class="bleed" id="b" style="--c:{color}"><div class="cell">{card}</div></div></body></html>"""
-
-LOCAL_FONT = os.environ.get("LOTUS_LITERATA")
-FONT_CSS = "@font-face{font-family:Literata;font-weight:200 900;font-style:normal;src:url(/_fonts/literata.woff2) format('woff2')}"
-FONT_JS = "document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=%r;document.head.appendChild(s)})" % FONT_CSS
 
 def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
@@ -43,17 +35,12 @@ def serve():
 async def main():
     from playwright.async_api import async_playwright
     os.makedirs(OUT, exist_ok=True)
-    if LOCAL_FONT:
-        import shutil
-        os.makedirs(os.path.join(ROOT, "_fonts"), exist_ok=True)
-        shutil.copy(LOCAL_FONT, os.path.join(ROOT, "_fonts", "literata.woff2"))
     httpd = serve(); base = f"http://127.0.0.1:{httpd.server_address[1]}"
     exe = os.environ.get("CHROME")
     async with async_playwright() as p:
         b = await p.chromium.launch(**({"executable_path": exe} if exe else {}), args=["--no-sandbox"])
         # 1) PDFs
         pg = await b.new_page()
-        if LOCAL_FONT: await pg.add_init_script(FONT_JS)
         for paper, fmt in (("a4", "A4"), ("letter", "Letter")):
             await pg.goto(f"{base}/print/index.html?paper={paper}")
             await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(400)
@@ -65,7 +52,6 @@ async def main():
         # 2) print-shop images, 69 × 94 mm at 300 dpi
         scale = DPI / 25.4 / PX_PER_MM
         shop = await b.new_page(viewport={"width": 400, "height": 500}, device_scale_factor=scale)
-        if LOCAL_FONT: await shop.add_init_script(FONT_JS)
         tmp = os.path.join(ROOT, "_bleed.html")
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -85,8 +71,6 @@ async def main():
                 "Pair files by number: NN-name-front.png with NN-name-back.png.\n"
                 f"QR codes on the fronts open {build.BASE_URL}/1/ ... /15/.\n")
         os.remove(tmp)
-        if LOCAL_FONT:
-            import shutil; shutil.rmtree(os.path.join(ROOT, "_fonts"), ignore_errors=True)
         open(os.path.join(OUT, "lotus-print-shop.zip"), "wb").write(buf.getvalue())
         print("wrote lotus-print-shop.zip")
         await b.close()

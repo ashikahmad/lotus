@@ -26,23 +26,18 @@ https://ashikahmad.github.io/lotus/laws/murphys-law/   ← card page
 https://ashikahmad.github.io/lotus/1/                  ← short link used on the printed card
 ```
 
-To generate all 15 QR codes once the site is live:
-
-```
-pip install qrcode
-python3 tools/make_qr.py https://ashikahmad.github.io/lotus
-```
-
-This writes `qr/01-murphys-law.svg` and so on, each pointing at the short link. The print deck already has these codes at about 14 mm; test-scan a printed proof.
+The QR codes are drawn into the print page and the downloads by `tools/build.py` (it needs `pip install qrcode`), so there's nothing extra to generate. Test-scan a printed proof: the codes are about 14 mm wide.
 
 If you might move the site later (say, to your own domain), use your own domain from the start. GitHub Pages supports custom domains under **Settings → Pages → Custom domain**, so printed cards keep working.
 
 ## Editing the content
 
-All text lives in `tools/laws.py`, and the illustrations in `tools/illustrations.py`. After editing, rebuild the pages:
+All text lives in `tools/laws.py`, and the illustrations in `tools/illustrations.py`. After editing, rebuild the pages and run the checks:
 
 ```
+pip install qrcode            # once
 python3 tools/build.py
+python3 tools/test_build.py   # fronts and backs line up, QR codes and short links match
 ```
 
 If you changed a card's text or picture, also refresh its link-preview image (needs Playwright with Chromium):

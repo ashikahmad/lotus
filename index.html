@@ -18,12 +18,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=ed8cc1b7">
 <link rel="expect" href="#main" blocking="render">
-<script src="assets/transitions.js"></script>
+<script src="assets/transitions.js?v=f7ca738b"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +80,7 @@
   <div class="chips" role="group" aria-label="Filter by suit"><button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All <span>16</span></button><button class="chip" type="button" data-filter="time" aria-pressed="false" style="--c:#B5531F"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time &amp; Work <span>4</span></button><button class="chip" type="button" data-filter="think" aria-pressed="false" style="--c:#2F5D8C"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Thinking <span>6</span></button><button class="chip" type="button" data-filter="people" aria-pressed="false" style="--c:#6B3F99"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/></svg>People <span>3</span></button><button class="chip" type="button" data-filter="luck" aria-pressed="false" style="--c:#1F7560"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/></svg>Luck &amp; Leverage <span>2</span></button></div>
   <p class="sr-only" aria-live="polite" data-status></p>
   <ol class="deck-grid">
-<li class="deck-item" id="card-murphys-law" data-slug="murphys-law" data-cat="luck">
+<li class="deck-item" id="card-murphys-law" data-slug="murphys-law" data-cat="luck" data-name="Murphy’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 1: Murphy’s Law"><div class="card card--back" style="--c:#1F7560">
@@ -100,7 +98,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-parkinsons-law" data-slug="parkinsons-law" data-cat="time">
+<li class="deck-item" id="card-parkinsons-law" data-slug="parkinsons-law" data-cat="time" data-name="Parkinson’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 2: Parkinson’s Law"><div class="card card--back" style="--c:#B5531F">
@@ -118,7 +116,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-hofstadters-law" data-slug="hofstadters-law" data-cat="time">
+<li class="deck-item" id="card-hofstadters-law" data-slug="hofstadters-law" data-cat="time" data-name="Hofstadter’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 3: Hofstadter’s Law"><div class="card card--back" style="--c:#B5531F">
@@ -136,7 +134,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-hanlons-razor" data-slug="hanlons-razor" data-cat="think">
+<li class="deck-item" id="card-hanlons-razor" data-slug="hanlons-razor" data-cat="think" data-name="Hanlon’s Razor">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 4: Hanlon’s Razor"><div class="card card--back" style="--c:#2F5D8C">
@@ -154,7 +152,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-pareto-principle" data-slug="pareto-principle" data-cat="luck">
+<li class="deck-item" id="card-pareto-principle" data-slug="pareto-principle" data-cat="luck" data-name="The Pareto Principle">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 5: The Pareto Principle"><div class="card card--back" style="--c:#1F7560">
@@ -172,7 +170,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-hicks-law" data-slug="hicks-law" data-cat="think">
+<li class="deck-item" id="card-hicks-law" data-slug="hicks-law" data-cat="think" data-name="Hick’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 6: Hick’s Law"><div class="card card--back" style="--c:#2F5D8C">
@@ -190,7 +188,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-peter-principle" data-slug="peter-principle" data-cat="people">
+<li class="deck-item" id="card-peter-principle" data-slug="peter-principle" data-cat="people" data-name="The Peter Principle">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 7: The Peter Principle"><div class="card card--back" style="--c:#6B3F99">
@@ -208,7 +206,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-dunning-kruger-effect" data-slug="dunning-kruger-effect" data-cat="people">
+<li class="deck-item" id="card-dunning-kruger-effect" data-slug="dunning-kruger-effect" data-cat="people" data-name="Dunning-Kruger Effect">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 8: Dunning-Kruger Effect"><div class="card card--back" style="--c:#6B3F99">
@@ -226,7 +224,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-goodharts-law" data-slug="goodharts-law" data-cat="people">
+<li class="deck-item" id="card-goodharts-law" data-slug="goodharts-law" data-cat="people" data-name="Goodhart’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 9: Goodhart’s Law"><div class="card card--back" style="--c:#6B3F99">
@@ -244,7 +242,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-occams-razor" data-slug="occams-razor" data-cat="think">
+<li class="deck-item" id="card-occams-razor" data-slug="occams-razor" data-cat="think" data-name="Occam’s Razor">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 10: Occam’s Razor"><div class="card card--back" style="--c:#2F5D8C">
@@ -262,7 +260,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-chestertons-fence" data-slug="chestertons-fence" data-cat="think">
+<li class="deck-item" id="card-chestertons-fence" data-slug="chestertons-fence" data-cat="think" data-name="Chesterton’s Fence">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 11: Chesterton’s Fence"><div class="card card--back" style="--c:#2F5D8C">
@@ -280,7 +278,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-brooks-law" data-slug="brooks-law" data-cat="time">
+<li class="deck-item" id="card-brooks-law" data-slug="brooks-law" data-cat="time" data-name="Brooks’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 12: Brooks’s Law"><div class="card card--back" style="--c:#B5531F">
@@ -298,7 +296,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-kidlins-law" data-slug="kidlins-law" data-cat="think">
+<li class="deck-item" id="card-kidlins-law" data-slug="kidlins-law" data-cat="think" data-name="Kidlin’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 13: Kidlin’s Law"><div class="card card--back" style="--c:#2F5D8C">
@@ -316,7 +314,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-falklands-law" data-slug="falklands-law" data-cat="time">
+<li class="deck-item" id="card-falklands-law" data-slug="falklands-law" data-cat="time" data-name="Falkland’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 14: Falkland’s Law"><div class="card card--back" style="--c:#B5531F">
@@ -334,7 +332,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item" id="card-segals-law" data-slug="segals-law" data-cat="think">
+<li class="deck-item" id="card-segals-law" data-slug="segals-law" data-cat="think" data-name="Segal’s Law">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card 15: Segal’s Law"><div class="card card--back" style="--c:#2F5D8C">
@@ -352,7 +350,7 @@
     </div>
   </div>
 </li>
-<li class="deck-item deck-item--cover" id="card-about" data-slug="about" data-cat="cover">
+<li class="deck-item deck-item--cover" id="card-about" data-slug="about" data-cat="cover" data-name="The cover card">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over the cover card"><div class="card card--back card--cover" style="--c:#1E2A36">
@@ -382,6 +380,11 @@
   </div>
 </section>
 </main>
+<div class="stage" data-stage hidden>
+  <button class="stage-dim" type="button" data-stage-close tabindex="-1" aria-label="Close the card"></button>
+  <div class="stage-card" role="dialog" aria-modal="true" aria-label="Card"></div>
+  <button class="stage-close" type="button" data-stage-close aria-label="Close the card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <footer class="site-foot">
   <p><strong>LOTUS</strong> · Laws of the Universe. A field deck of 15 laws, razors and principles in 4 suits.</p>
   <p>Illustrations and text made for this deck. Sources are listed on each card’s page. <a href="print/index.html">Print the deck</a>.</p>
@@ -399,6 +402,6 @@
   <p class="share-url" data-share-url-text></p>
 </div>
 <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=8a96759d" defer></script>
 </body>
 </html>

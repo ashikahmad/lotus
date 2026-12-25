@@ -22,6 +22,35 @@
   if (!('onpagereveal' in window)) root.classList.add('no-vt');
   const narrow = () => matchMedia('(max-width: 600px)').matches;
 
+  // Phones: a face-up card is lifted out of the grid onto a centred stage over a dimmed page.
+  // These helpers move it there and back without animation; app.js animates them, and arrive() uses them on return.
+  const stage = {
+    el: () => document.querySelector('[data-stage]'),
+    current() {
+      const st = this.el(), flip = st && !st.hidden && st.querySelector('.stage-card .flip');
+      return flip ? { flip, item: document.querySelector('.deck-item.is-lifted') } : null;
+    },
+    lift(item) {
+      const st = this.el(), flip = item.querySelector('.flip');
+      const slot = document.createElement('div'); slot.className = 'flip-slot'; flip.before(slot);
+      const card = st.querySelector('.stage-card');
+      card.setAttribute('aria-label', item.dataset.name || 'Card');
+      card.appendChild(flip);
+      item.classList.add('is-lifted'); st.hidden = false; root.classList.add('stage-open');
+      for (const el of document.body.children) if (el !== st && !el.matches('script,.share-menu,.toast')) el.inert = true;
+      return flip;
+    },
+    drop() {
+      const cur = this.current(); if (!cur) return null;
+      const slot = cur.item.querySelector('.flip-slot');
+      slot.replaceWith(cur.flip); cur.item.classList.remove('is-lifted');
+      this.el().hidden = true; root.classList.remove('stage-open');
+      for (const el of document.body.children) el.inert = false;
+      return cur;
+    },
+  };
+  window.lotusStage = stage;
+
   function cameFrom() {
     const a = window.navigation && navigation.activation;
     return cardSlug(a && a.from && a.from.url) || cardSlug(document.referrer) || store.get();
@@ -49,7 +78,11 @@
     if (to && !here) {
       vt.types.add('to-detail');
       const el = sourceFor(to);
-      if (el) { el.style.viewTransitionName = 'law-card'; vt.finished.finally(() => { el.style.viewTransitionName = ''; }); }
+      if (el) {
+        // Snapshot a flat, front-only card: some engines (WebKit) draw both 3D faces in transition snapshots.
+        el.classList.add('vt-flat'); el.style.viewTransitionName = 'law-card';
+        vt.finished.finally(() => { el.style.viewTransitionName = ''; el.classList.remove('vt-flat'); });
+      }
     } else if (here && !to) {
       vt.types.add('to-deck');
     } else if (here && to) {
@@ -59,19 +92,24 @@
     }
   });
 
-  // Back on the deck: show the card we came from face up in its slot, with or without an animation.
+  // Back on the deck: show the card we came from face up (in its slot, or on the stage on phones), with or without an animation.
   function restoreCard(slug, vt) {
     const item = document.querySelector(`[data-slug="${slug}"]`);
-    const flip = item && item.querySelector('.flip');
-    if (!flip) return;
+    if (!item) return;
+    let cur = stage.current();
+    if (cur && cur.item !== item) { stage.drop(); cur = null; }
+    if (!cur) item.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const flip = cur ? cur.flip : narrow() ? stage.lift(item) : item.querySelector('.flip');
     const inner = flip.querySelector('.flip-inner');
     inner.style.transition = 'none';
-    flip.classList.add('is-flipped');
-    if (narrow()) item.classList.add('is-open');
+    flip.classList.add('is-flipped', 'vt-flat');   // flat and front-only while the transition snapshots it (see pageswap)
     flip.querySelector('.face--back').inert = true;
     flip.querySelector('.face--front').inert = false;
-    item.scrollIntoView({ block: 'center' });
-    const done = () => { flip.style.viewTransitionName = ''; requestAnimationFrame(() => requestAnimationFrame(() => { inner.style.transition = ''; })); };
+    const done = () => {
+      flip.style.viewTransitionName = ''; flip.classList.remove('vt-flat');
+      if (stage.current()) flip.querySelector('.c-more').focus({ preventScroll: true, focusVisible: false });   // on the stage: ready for Details or Esc
+      requestAnimationFrame(() => requestAnimationFrame(() => { inner.style.transition = ''; }));
+    };
     if (vt) { flip.style.viewTransitionName = 'law-card'; vt.finished.finally(done); } else done();
   }
 

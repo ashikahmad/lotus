@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static site from tools/laws.py.  Run from the repo root:  python3 tools/build.py"""
-import html, json, os, sys
+import hashlib, html, json, os, sys
 from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -12,6 +12,11 @@ SUBTITLE = "Laws of the Universe"
 BASE_URL = "https://ashikahmad.github.io/lotus"      # where the site is published (used for share links and previews)
 BASE_PATH = "/lotus/"                                # same, as a path (used by the 404 page)
 e = html.escape
+
+def _v(rel):
+    """Short content hash, appended to asset URLs so a new deploy is never served from a stale cache."""
+    return hashlib.sha1(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
+V = {k: _v(f"assets/{k}") for k in ("style.css", "app.js", "transitions.js")}
 
 ICON = {
     "time":   '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -156,12 +161,10 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="preload" href="{up}assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/style.css?v={V["style.css"]}">
 <link rel="expect" href="#main" blocking="render">
-<script src="{up}assets/transitions.js"></script>
+<script src="{up}assets/transitions.js?v={V["transitions.js"]}"></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -189,7 +192,7 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
   <p class="share-url" data-share-url-text></p>
 </div>
 <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
-<script src="{up}assets/app.js" defer></script>
+<script src="{up}assets/app.js?v={V["app.js"]}" defer></script>
 </body>
 </html>
 '''
@@ -203,7 +206,7 @@ def build_index():
     items = []
     for law in LAWS:
         href = f'laws/{law["slug"]}/index.html'
-        items.append(f'''<li class="deck-item" id="card-{law['slug']}" data-slug="{law['slug']}" data-cat="{law['cat']}">
+        items.append(f'''<li class="deck-item" id="card-{law['slug']}" data-slug="{law['slug']}" data-cat="{law['cat']}" data-name="{e(law['name'])}">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card {law['n']}: {e(law['name'])}">{card_back(law)}</button>
@@ -211,7 +214,7 @@ def build_index():
     </div>
   </div>
 </li>''')
-    items.append(f'''<li class="deck-item deck-item--cover" id="card-about" data-slug="about" data-cat="cover">
+    items.append(f'''<li class="deck-item deck-item--cover" id="card-about" data-slug="about" data-cat="cover" data-name="The cover card">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over the cover card">{cover_back()}</button>
@@ -264,7 +267,12 @@ def build_index():
 {PLAY_HTML}
   </div>
 </section>
-</main>'''
+</main>
+<div class="stage" data-stage hidden>
+  <button class="stage-dim" type="button" data-stage-close tabindex="-1" aria-label="Close the card"></button>
+  <div class="stage-card" role="dialog" aria-modal="true" aria-label="Card"></div>
+  <button class="stage-close" type="button" data-stage-close aria-label="Close the card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>'''
     return page(f"{SITE_NAME} — {SUBTITLE}", "Fifteen laws, razors and principles that quietly run your life, as an illustrated card deck.",
                 body, 0, "home", path="", og_image="og/home.jpg", share=(f"{SITE_NAME} — {SUBTITLE}", site_text, BASE_URL + "/"))
 
@@ -274,13 +282,13 @@ PLAY = [("Daily draw", "Pull one card each morning and watch for that law during
 PLAY_HTML = "\n".join(f'    <article><span class="play-n">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, (t, d) in enumerate(PLAY, 1))
 
 # ---------- shared layout for law pages and the About page ----------
-def pager(prev, nxt):
+def pager(prev, nxt, up="../../"):
+    """Previous/next links; `up` is the path from the page back to the site root."""
     def link(item, label, cls):
         if item is COVER:
-            return (f'<a class="pager-link {cls}" href="../../about/index.html" style="--c:{COVER["color"]}">'
+            return (f'<a class="pager-link {cls}" href="{up}about/index.html" style="--c:{COVER["color"]}">'
                     f'<span class="pager-dir">{label}</span><span class="pager-name">{icon("lotus")} About LOTUS</span></a>')
-        up = "../../laws/" if item is not None else ""
-        return (f'<a class="pager-link {cls}" href="{up}{item["slug"]}/index.html" style="--c:{CATEGORIES[item["cat"]]["color"]}">'
+        return (f'<a class="pager-link {cls}" href="{up}laws/{item["slug"]}/index.html" style="--c:{CATEGORIES[item["cat"]]["color"]}">'
                 f'<span class="pager-dir">{label}</span><span class="pager-name"><b>{num(item["n"])}</b> {e(item["name"])}</span></a>')
     return f'<nav class="pager" aria-label="Other cards">{link(prev, "← Previous", "pager-prev")}{link(nxt, "Next →", "pager-next")}</nav>'
 
@@ -371,7 +379,7 @@ def build_about():
   </aside>
 </div>
 
-{pager(LAWS[-1], LAWS[0]).replace('href="../../laws/', 'href="../laws/')}
+{pager(LAWS[-1], LAWS[0], up="../")}
 </main>'''
     return page(f"About — {SITE_NAME}", "What LOTUS is, its four suits, and ways to play with the deck.", body, 1, "detail about-page",
                 path="about/", og_image="og/home.jpg", share=(f"{SITE_NAME} — {SUBTITLE}", share_text, BASE_URL + "/"))

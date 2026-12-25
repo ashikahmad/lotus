@@ -132,29 +132,83 @@
   if (!grid) return;
   const status = document.querySelector('[data-status]');
   const say = (t) => { if (status) status.textContent = t; };
-  const itemOf = (flip) => flip.closest('.deck-item');
 
   function setFlipped(flip, on, focus) {
     flip.classList.toggle('is-flipped', on);
-    itemOf(flip).classList.toggle('is-open', on && narrow());
     const back = flip.querySelector('.face--back');
     const front = flip.querySelector('.face--front');
     back.inert = on; front.inert = !on;
     if (focus) (on ? front.querySelector('.c-more') : back).focus({ preventScroll: true });
   }
 
-  // On phones a face-up card widens to the full row; animate the reflow so neighbours glide instead of jumping.
-  function withReflow(change) {
-    if (!narrow() || reduceMotion() || !document.startViewTransition) { change(); return null; }
-    const items = [...grid.children];
-    items.forEach((it, i) => { it.style.viewTransitionName = `slot-${i}`; it.style.viewTransitionClass = 'deck-slot'; });
-    const vt = document.startViewTransition(change);
-    vt.finished.finally(() => items.forEach((it) => { it.style.viewTransitionName = ''; it.style.viewTransitionClass = ''; }));
-    return vt;
+  /* --- phones: the grid never moves; the tapped card lifts onto a centred stage over a dimmed page --- */
+  const stage = window.lotusStage;
+  const stageEl = stage && stage.el();
+  const holder = stageEl && stageEl.querySelector('.stage-card');
+  const EASE = 'cubic-bezier(.2,.8,.2,1)', DUR = 460;
+  let busy = false, wasFlipped = false;
+
+  // Animate the holder between a rect (the grid slot) and where it sits now (the centre).
+  function fly(fromRect, reverse) {
+    const to = holder.getBoundingClientRect();
+    const k = fromRect.width / to.width;
+    const away = { transform: `translate(${fromRect.left - to.left}px, ${fromRect.top - to.top}px) scale(${k})` };
+    const frames = reverse ? [{ transform: 'none' }, away] : [away, { transform: 'none' }];
+    const dim = stageEl.querySelector('.stage-dim'), x = stageEl.querySelector('.stage-close');
+    const fade = reverse ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }];
+    if (reduceMotion()) {
+      [dim, x].forEach((el) => el.animate(fade, { duration: 160, fill: reverse ? 'forwards' : 'none' }));
+      return new Promise((r) => setTimeout(r, reverse ? 160 : 0));
+    }
+    [dim, x].forEach((el) => el.animate(fade, { duration: reverse ? 300 : 340, easing: 'ease', fill: reverse ? 'forwards' : 'none' }));
+    return holder.animate(frames, { duration: DUR, easing: EASE, fill: reverse ? 'forwards' : 'none' }).finished;
+  }
+  async function openStage(item) {
+    if (busy || stage.current()) return;
+    busy = true;
+    const flip = item.querySelector('.flip');
+    wasFlipped = flip.classList.contains('is-flipped');
+    const from = flip.getBoundingClientRect();
+    stage.lift(item);
+    history.pushState({ lotusStage: item.dataset.slug }, '');
+    setFlipped(flip, true, false);
+    say(`${item.dataset.name}, face up.`);
+    await fly(from, false);
+    flip.querySelector('.c-more').focus({ preventScroll: true });
+    busy = false;
+  }
+  async function closeStage() {
+    const cur = stage.current();
+    if (busy || !cur) return;
+    busy = true;
+    const slot = cur.item.querySelector('.flip-slot').getBoundingClientRect();
+    if (!wasFlipped) setFlipped(cur.flip, false, false);
+    await fly(slot, true);
+    stage.drop();
+    holder.getAnimations().forEach((a) => a.cancel());
+    stageEl.querySelectorAll('.stage-dim,.stage-close').forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+    cur.item.querySelector('.face--back').focus({ preventScroll: true });
+    say(wasFlipped ? '' : `${cur.item.dataset.name}, face down.`);
+    wasFlipped = false; busy = false;
+  }
+  // Closing goes through history when opening added an entry, so the phone's back button and our close agree.
+  const requestClose = () => { if (history.state && history.state.lotusStage) history.back(); else closeStage(); };
+  if (stageEl) {
+    stageEl.addEventListener('click', (ev) => {
+      if (ev.target.closest('.c-more')) return;               // Details opens the card's page
+      requestClose();                                         // anything else (backdrop, ×, the card) closes
+    });
+    addEventListener('popstate', () => { if (stage.current() && !(history.state && history.state.lotusStage)) closeStage(); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && stage.current()) requestClose(); });
+    // Rotating to a wide screen while a card is lifted: put it back without ceremony.
+    matchMedia('(max-width: 600px)').addEventListener('change', (m) => {
+      if (!m.matches && stage.current()) { const c = stage.drop(); if (!wasFlipped) setFlipped(c.flip, false, false); busy = false; }
+    });
   }
 
+  /* --- wide screens: cards turn over in place --- */
   let allMode = false;   // after "Flip all", taps turn single cards without touching the rest
-  let pending = null;    // on wide screens the previously open card turns back just after the new one opens
+  let pending = null;    // the previously open card turns back just after the new one opens
   function flushPending(keep) {
     if (!pending) return;
     clearTimeout(pending.timer);
@@ -166,21 +220,14 @@
     if (ev.target.closest('.c-more')) return;            // Details/About opens the card's page
     const flip = ev.target.closest('.flip');
     if (!flip) return;
+    if (narrow() && stageEl) { openStage(flip.closest('.deck-item')); return; }
     const keyboard = ev.detail === 0;
     if (flip.classList.contains('is-flipped')) {         // tap a face-up card: turn it back
       if (pending) pending.cards = pending.cards.filter((f) => f !== flip);
-      const vt = withReflow(() => setFlipped(flip, false, keyboard));
+      setFlipped(flip, false, keyboard);
       return;
     }
     const others = allMode ? [] : [...grid.querySelectorAll('.flip.is-flipped')].filter((f) => f !== flip);
-    if (narrow()) {
-      // One reflow: the old card closes and the new one opens together, then bring it into view.
-      flushPending();
-      const vt = withReflow(() => { others.forEach((f) => setFlipped(f, false, false)); setFlipped(flip, true, keyboard); });
-      const settle = () => itemOf(flip).scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
-      vt ? vt.finished.then(settle) : settle();
-      return;
-    }
     setFlipped(flip, true, keyboard);
     flushPending(flip);
     if (others.length) pending = { cards: others, timer: setTimeout(() => flushPending(), reduceMotion() ? 0 : 520) };
@@ -196,7 +243,6 @@
     flips.forEach((f, i) => setTimeout(() => {
       f.classList.toggle('is-flipped', on);
       f.querySelector('.face--back').inert = on; f.querySelector('.face--front').inert = !on;
-      itemOf(f).classList.remove('is-open');            // keep the grid compact when everything is face up
     }, reduceMotion() ? 0 : i * 45));
     say(on ? 'All cards turned face up.' : 'All cards turned face down.');
   });

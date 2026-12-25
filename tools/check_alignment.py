@@ -65,6 +65,11 @@ async def main():
                 if path=="index.html":
                     await pg.evaluate("document.querySelector('#deck').scrollIntoView()")
                     await pg.locator('.flip').first.click(); await pg.wait_for_timeout(900)
+                    # a face-up card (on phones: lifted onto the centred stage, with its close button)
+                    for it in await pg.evaluate(JS):
+                        if it["boxed"] and not it["multi"] and abs(it["off"])>1.5: bad.append((w,path,it))
+                    for it in await pg.evaluate(ROWS): rowbad.append((w,path,it))
+                    await pg.keyboard.press("Escape"); await pg.wait_for_timeout(700)
                     await pg.click('.nav-share'); await pg.wait_for_timeout(200)
                 for it in await pg.evaluate(JS):
                     if it["boxed"] and not it["multi"] and abs(it["off"])>1.5: bad.append((w,path,it))

@@ -253,11 +253,21 @@ p{margin:0}
   .hero-fan{max-width:260px}
   .deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .law-card{max-width:240px}
-  /* a face-up card takes the whole row so its text is readable */
-  .deck-grid{grid-auto-flow:row dense}
-  .deck-item.is-open{grid-column:1/-1}
-  .deck-item.is-open .flip{max-width:360px;margin:0 auto}
 }
+/* phones: a tapped card lifts onto a centred stage over a dimmed page; its slot in the grid stays put (app.js) */
+.stage{position:fixed;inset:0;z-index:40;display:grid;place-items:center;
+  padding:max(68px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
+.stage[hidden]{display:none}
+.stage-dim{position:absolute;inset:0;padding:0;border:0;background:rgba(12,17,23,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+.stage-card{position:relative;width:min(100%,360px,calc((100dvh - 120px) * 63 / 88));transform-origin:0 0}
+.stage-card .flip{width:100%;cursor:pointer}
+.stage-card .card{box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.stage-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.stage-close:hover{background:rgba(255,255,255,.26)}
+.stage-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.flip-slot{aspect-ratio:63/88;border:1.5px dashed var(--line);border-radius:14px}
+.stage-open{overflow:hidden}
 
 /* ---------- page transitions (deck ⇄ card page) ---------- */
 @view-transition{navigation:auto}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static site from tools/laws.py.  Run from the repo root:  python3 tools/build.py"""
-import html, json, os, sys
+import hashlib, html, json, os, sys
 from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -12,6 +12,11 @@ SUBTITLE = "Laws of the Universe"
 BASE_URL = "https://ashikahmad.github.io/lotus"      # where the site is published (used for share links and previews)
 BASE_PATH = "/lotus/"                                # same, as a path (used by the 404 page)
 e = html.escape
+
+def _v(rel):
+    """Short content hash, appended to asset URLs so a new deploy is never served from a stale cache."""
+    return hashlib.sha1(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
+V = {k: _v(f"assets/{k}") for k in ("style.css", "app.js", "transitions.js")}
 
 ICON = {
     "time":   '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -157,9 +162,9 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={V["style.css"]}">
 <link rel="expect" href="#main" blocking="render">
-<script src="{up}assets/transitions.js"></script>
+<script src="{up}assets/transitions.js?v={V["transitions.js"]}"></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -187,7 +192,7 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
   <p class="share-url" data-share-url-text></p>
 </div>
 <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
-<script src="{up}assets/app.js" defer></script>
+<script src="{up}assets/app.js?v={V["app.js"]}" defer></script>
 </body>
 </html>
 '''
@@ -201,7 +206,7 @@ def build_index():
     items = []
     for law in LAWS:
         href = f'laws/{law["slug"]}/index.html'
-        items.append(f'''<li class="deck-item" id="card-{law['slug']}" data-slug="{law['slug']}" data-cat="{law['cat']}">
+        items.append(f'''<li class="deck-item" id="card-{law['slug']}" data-slug="{law['slug']}" data-cat="{law['cat']}" data-name="{e(law['name'])}">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over card {law['n']}: {e(law['name'])}">{card_back(law)}</button>
@@ -209,7 +214,7 @@ def build_index():
     </div>
   </div>
 </li>''')
-    items.append(f'''<li class="deck-item deck-item--cover" id="card-about" data-slug="about" data-cat="cover">
+    items.append(f'''<li class="deck-item deck-item--cover" id="card-about" data-slug="about" data-cat="cover" data-name="The cover card">
   <div class="flip">
     <div class="flip-inner">
       <button class="face face--back flip-btn" type="button" aria-label="Turn over the cover card">{cover_back()}</button>
@@ -262,7 +267,12 @@ def build_index():
 {PLAY_HTML}
   </div>
 </section>
-</main>'''
+</main>
+<div class="stage" data-stage hidden>
+  <button class="stage-dim" type="button" data-stage-close tabindex="-1" aria-label="Close the card"></button>
+  <div class="stage-card" role="dialog" aria-modal="true" aria-label="Card"></div>
+  <button class="stage-close" type="button" data-stage-close aria-label="Close the card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>'''
     return page(f"{SITE_NAME} — {SUBTITLE}", "Fifteen laws, razors and principles that quietly run your life, as an illustrated card deck.",
                 body, 0, "home", path="", og_image="og/home.jpg", share=(f"{SITE_NAME} — {SUBTITLE}", site_text, BASE_URL + "/"))
 

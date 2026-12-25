@@ -1,39 +1,54 @@
 // LOTUS — page-to-page transitions (cross-document View Transitions).
 // Loaded in <head> without defer so the pagereveal listener is ready before the first frame.
 (function () {
-  const lawSlug = (u) => { const m = /\/laws\/([^/]+)\//.exec(u || ''); return m && m[1]; };
+  // "Card pages" are the law pages and the About page (the cover card's page).
+  const cardSlug = (u) => { const m = /\/(?:laws\/([^/]+)|(about))\//.exec(u || ''); return m && (m[1] || m[2]); };
   const store = {
     get() { try { return sessionStorage.getItem('lotus-from'); } catch (_) { return null; } },
     set(v) { try { v ? sessionStorage.setItem('lotus-from', v) : sessionStorage.removeItem('lotus-from'); } catch (_) {} },
   };
-  if (!('onpagereveal' in window)) document.documentElement.classList.add('no-vt');
+  const root = document.documentElement;
+  if (!('onpagereveal' in window)) root.classList.add('no-vt');
+  const narrow = () => matchMedia('(max-width: 600px)').matches;
 
-  // Where did we come from? Navigation API first, then the referrer, then what the law page left behind.
   function cameFrom() {
     const a = window.navigation && navigation.activation;
-    return lawSlug(a && a.from && a.from.url) || lawSlug(document.referrer) || store.get();
+    return cardSlug(a && a.from && a.from.url) || cardSlug(document.referrer) || store.get();
   }
+  const here = cardSlug(location.href);
+  if (here) store.set(here);
 
-  // A law page remembers itself, so the deck can find the card even when the browser hides the referrer.
-  if (lawSlug(location.href)) store.set(lawSlug(location.href));
+  // Remember which card-ish link was used, so the right card travels (a grid card or the hero cover).
+  let lastLink = null;
+  addEventListener('click', (ev) => { const a = ev.target.closest && ev.target.closest('a[data-vt-card]'); if (a) lastLink = a; }, true);
+
+  function sourceFor(slug) {
+    if (lastLink) {
+      const own = lastLink.querySelector('[data-vt-source]') || lastLink.closest('.flip');
+      if (own) return own;
+    }
+    return document.querySelector(`[data-slug="${slug}"] .flip`);
+  }
 
   // Leaving a page: name the card that should travel, and label the direction.
   addEventListener('pageswap', (e) => {
-    if (!e.viewTransition) return;
-    const to = e.activation && e.activation.entry && e.activation.entry.url;
-    const toLaw = lawSlug(to), fromLaw = lawSlug(location.href);
-    if (toLaw && !fromLaw) {
-      e.viewTransition.types.add('to-detail');
-      const flip = document.querySelector(`[data-slug="${toLaw}"] .flip`);
-      if (flip) {
-        flip.style.viewTransitionName = 'law-card';
-        e.viewTransition.finished.finally(() => { flip.style.viewTransitionName = ''; });
-      }
-    } else if (fromLaw && !toLaw) e.viewTransition.types.add('to-deck');
-    else if (fromLaw && toLaw) e.viewTransition.types.add('law-to-law');
+    const vt = e.viewTransition;
+    if (!vt) return;
+    const to = cardSlug(e.activation && e.activation.entry && e.activation.entry.url);
+    if (to && !here) {
+      vt.types.add('to-detail');
+      const el = sourceFor(to);
+      if (el) { el.style.viewTransitionName = 'law-card'; vt.finished.finally(() => { el.style.viewTransitionName = ''; }); }
+    } else if (here && !to) {
+      vt.types.add('to-deck');
+    } else if (here && to) {
+      vt.types.add('law-to-law');
+      root.classList.add('vt-plain');
+      vt.finished.finally(() => root.classList.remove('vt-plain'));
+    }
   });
 
-  // Back on the deck: put the card we came from face up in its slot, with or without an animation.
+  // Back on the deck: show the card we came from face up in its slot, with or without an animation.
   function restoreCard(slug, vt) {
     const item = document.querySelector(`[data-slug="${slug}"]`);
     const flip = item && item.querySelector('.flip');
@@ -41,25 +56,26 @@
     const inner = flip.querySelector('.flip-inner');
     inner.style.transition = 'none';
     flip.classList.add('is-flipped');
+    if (narrow()) item.classList.add('is-open');
     flip.querySelector('.face--back').inert = true;
     flip.querySelector('.face--front').inert = false;
     item.scrollIntoView({ block: 'center' });
-    const done = () => { flip.style.viewTransitionName = ''; requestAnimationFrame(() => { inner.style.transition = ''; }); };
-    if (vt) { flip.style.viewTransitionName = 'law-card'; vt.finished.finally(done); }
-    else done();
+    const done = () => { flip.style.viewTransitionName = ''; requestAnimationFrame(() => requestAnimationFrame(() => { inner.style.transition = ''; })); };
+    if (vt) { flip.style.viewTransitionName = 'law-card'; vt.finished.finally(done); } else done();
   }
 
   function arrive(vt) {
-    const hereLaw = lawSlug(location.href);
-    if (hereLaw) {
-      if (vt) vt.types.add(cameFrom() && cameFrom() !== hereLaw ? 'law-to-law' : 'to-detail');
+    const from = cameFrom();
+    if (here) {
+      if (!vt) return;
+      if (from && from !== here) { vt.types.add('law-to-law'); root.classList.add('vt-plain'); vt.finished.finally(() => root.classList.remove('vt-plain')); }
+      else vt.types.add('to-detail');
       return;
     }
-    const fromLaw = cameFrom();
     store.set(null);
-    if (!fromLaw || !document.querySelector('.deck-grid')) return;
+    if (!from || !document.querySelector('.deck-grid')) return;
     if (vt) vt.types.add('to-deck');
-    restoreCard(fromLaw, vt);
+    restoreCard(from, vt);
   }
 
   if ('onpagereveal' in window) addEventListener('pagereveal', (e) => arrive(e.viewTransition));

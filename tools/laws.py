@@ -8,7 +8,7 @@ CATEGORIES = {
 
 LAWS = [
     {
-        "n": 1, "slug": "murphys-law", "cat": "luck", "name": "Murphy’s Law",
+        "n": 1, "slug": "murphys-law", "original": 'Coined at Edwards Air Force Base during the U.S. Air Force MX981 project, 1949.', "cat": "luck", "name": "Murphy’s Law",
         "law": "Anything that can go wrong will go wrong.",
         "card_law": "Anything that can go wrong will go wrong.",
         "short": "Plan for setbacks and keep a backup ready.",
@@ -26,7 +26,7 @@ LAWS = [
         ],
     },
     {
-        "n": 2, "slug": "parkinsons-law", "cat": "time", "name": "Parkinson’s Law",
+        "n": 2, "slug": "parkinsons-law", "original": 'C. Northcote Parkinson, “Parkinson’s Law,” The Economist, 19 November 1955; book Parkinson’s Law (1957).', "cat": "time", "name": "Parkinson’s Law",
         "law": "Work expands so as to fill the time available for its completion.",
         "card_law": "Work expands to fill the time available for its completion.",
         "short": "Set tight deadlines so tasks don’t drag on.",
@@ -44,7 +44,7 @@ LAWS = [
         ],
     },
     {
-        "n": 3, "slug": "hofstadters-law", "cat": "time", "name": "Hofstadter’s Law",
+        "n": 3, "slug": "hofstadters-law", "original": 'Douglas R. Hofstadter, Gödel, Escher, Bach: an Eternal Golden Braid (1979).', "cat": "time", "name": "Hofstadter’s Law",
         "law": "It always takes longer than you expect, even when you take into account Hofstadter’s Law.",
         "card_law": "It always takes longer than you expect, even when you take Hofstadter’s Law into account.",
         "short": "Add a generous buffer to every estimate.",
@@ -62,7 +62,7 @@ LAWS = [
         ],
     },
     {
-        "n": 4, "slug": "hanlons-razor", "cat": "think", "name": "Hanlon’s Razor",
+        "n": 4, "slug": "hanlons-razor", "original": 'Robert J. Hanlon, in Arthur Bloch, Murphy’s Law Book Two (1980).', "cat": "think", "name": "Hanlon’s Razor",
         "law": "Never attribute to malice that which is adequately explained by stupidity.",
         "card_law": "Never attribute to malice what is adequately explained by stupidity.",
         "short": "Most mistakes are careless, not personal attacks.",
@@ -80,7 +80,7 @@ LAWS = [
         ],
     },
     {
-        "n": 5, "slug": "pareto-principle", "cat": "luck", "name": "The Pareto Principle",
+        "n": 5, "slug": "pareto-principle", "original": 'Vilfredo Pareto, Cours d’économie politique (1896–97); named by Joseph M. Juran.', "cat": "luck", "name": "The Pareto Principle",
         "law": "Roughly 80% of effects come from 20% of causes.",
         "card_law": "Roughly 80% of effects come from 20% of causes.",
         "short": "Find the vital 20% and focus your effort there.",
@@ -98,7 +98,7 @@ LAWS = [
         ],
     },
     {
-        "n": 6, "slug": "hicks-law", "cat": "think", "name": "Hick’s Law",
+        "n": 6, "slug": "hicks-law", "original": 'W. E. Hick, “On the rate of gain of information,” Quarterly Journal of Experimental Psychology (1952); R. Hyman (1953).', "cat": "think", "name": "Hick’s Law",
         "law": "The time it takes to make a decision increases with the number of choices.",
         "card_law": "The time it takes to decide increases with the number of choices.",
         "short": "Cut options down to make decisions faster.",
@@ -116,7 +116,7 @@ LAWS = [
         ],
     },
     {
-        "n": 7, "slug": "peter-principle", "cat": "people", "name": "The Peter Principle",
+        "n": 7, "slug": "peter-principle", "original": 'Laurence J. Peter and Raymond Hull, The Peter Principle (1969).', "cat": "people", "name": "The Peter Principle",
         "law": "In a hierarchy, every employee tends to rise to their level of incompetence.",
         "card_law": "In a hierarchy, every employee tends to rise to their level of incompetence.",
         "short": "Being great at one job doesn’t mean being great at the next.",
@@ -134,7 +134,7 @@ LAWS = [
         ],
     },
     {
-        "n": 8, "slug": "dunning-kruger-effect", "cat": "people", "name": "Dunning-Kruger Effect",
+        "n": 8, "slug": "dunning-kruger-effect", "original": 'Justin Kruger and David Dunning, “Unskilled and Unaware of It,” Journal of Personality and Social Psychology 77(6), 1999.', "cat": "people", "name": "Dunning-Kruger Effect",
         "law": "People with low ability in a task tend to overestimate their competence.",
         "card_law": "People with low ability tend to overestimate their competence.",
         "short": "The more you learn, the more you realize you don’t know.",
@@ -152,7 +152,7 @@ LAWS = [
         ],
     },
     {
-        "n": 9, "slug": "goodharts-law", "cat": "people", "name": "Goodhart’s Law",
+        "n": 9, "slug": "goodharts-law", "original": 'Charles Goodhart, “Problems of Monetary Management: the U.K. Experience” (1975); phrasing by Marilyn Strathern (1997).', "cat": "people", "name": "Goodhart’s Law",
         "law": "When a measure becomes a target, it ceases to be a good measure.",
         "card_law": "When a measure becomes a target, it ceases to be a good measure.",
         "short": "People game the number instead of improving the real thing.",
@@ -170,7 +170,7 @@ LAWS = [
         ],
     },
     {
-        "n": 10, "slug": "occams-razor", "cat": "think", "name": "Occam’s Razor",
+        "n": 10, "slug": "occams-razor", "original": 'William of Ockham, 14th century; Latin wording from John Punch’s 1639 commentary.', "cat": "think", "name": "Occam’s Razor",
         "law": "Entities should not be multiplied beyond necessity.",
         "card_law": "Entities should not be multiplied beyond necessity.",
         "short": "Prefer the simplest explanation that fits the facts.",
@@ -188,7 +188,7 @@ LAWS = [
         ],
     },
     {
-        "n": 11, "slug": "chestertons-fence", "cat": "think", "name": "Chesterton’s Fence",
+        "n": 11, "slug": "chestertons-fence", "original": 'G. K. Chesterton, The Thing (1929), chapter “The Drift from Domesticity.”', "cat": "think", "name": "Chesterton’s Fence",
         "law": "Don’t remove a fence until you know why it was put up.",
         "card_law": "Don’t remove a fence until you know why it was put up.",
         "short": "Rules often have reasons you can’t see yet.",
@@ -206,7 +206,7 @@ LAWS = [
         ],
     },
     {
-        "n": 12, "slug": "brooks-law", "cat": "time", "name": "Brooks’s Law",
+        "n": 12, "slug": "brooks-law", "original": 'Frederick P. Brooks Jr., The Mythical Man-Month (1975).', "cat": "time", "name": "Brooks’s Law",
         "law": "Adding manpower to a late software project makes it later.",
         "card_law": "Adding manpower to a late software project makes it later.",
         "short": "New people need onboarding, and coordination grows with team size.",
@@ -224,7 +224,7 @@ LAWS = [
         ],
     },
     {
-        "n": 13, "slug": "kidlins-law", "cat": "think", "name": "Kidlin’s Law",
+        "n": 13, "slug": "kidlins-law", "original": 'Origin unknown.', "cat": "think", "name": "Kidlin’s Law",
         "law": "If you write the problem down clearly, then the matter is half solved.",
         "card_law": "If you write a problem down clearly, the matter is half solved.",
         "short": "Put a messy problem into words before you try to fix it.",
@@ -242,7 +242,7 @@ LAWS = [
         ],
     },
     {
-        "n": 14, "slug": "falklands-law", "cat": "time", "name": "Falkland’s Law",
+        "n": 14, "slug": "falklands-law", "original": 'Lucius Cary, 2nd Viscount Falkland, speech in the House of Commons, 1641.', "cat": "time", "name": "Falkland’s Law",
         "law": "Where it is not necessary to change, it is necessary not to change.",
         "card_law": "When it is not necessary to make a decision, it is necessary not to decide.",
         "short": "If you can afford to wait for more information, wait.",
@@ -260,7 +260,7 @@ LAWS = [
         ],
     },
     {
-        "n": 15, "slug": "segals-law", "cat": "think", "name": "Segal’s Law",
+        "n": 15, "slug": "segals-law", "original": 'American newspapers, 1930; later credited to Lee Segall (1961) and printed as “Segal’s Law” by Arthur Bloch.', "cat": "think", "name": "Segal’s Law",
         "law": "A man with a watch knows what time it is. A man with two watches is never sure.",
         "card_law": "A man with a watch knows the time. A man with two watches is never sure.",
         "short": "Too many sources breed doubt; pick one you trust.",

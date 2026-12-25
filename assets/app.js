@@ -1,42 +1,107 @@
-// LOTUS — flip cards, flip all, shuffle, filter by suit
+// LOTUS — deck interactions and sharing
 (function () {
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = () => matchMedia('(max-width: 600px)').matches;
+  const toastEl = document.querySelector('[data-toast]');
+  let toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+  }
+
+  /* ---------------- sharing ---------------- */
+  const menu = document.getElementById('share-menu');
+  let current = null, opener = null;
+  const links = {
+    whatsapp: (d) => `https://wa.me/?text=${encodeURIComponent(d.text + ' ' + d.url)}`,
+    x: (d) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(d.text)}&url=${encodeURIComponent(d.url)}`,
+    facebook: (d) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(d.url)}`,
+    linkedin: (d) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(d.url)}`,
+    email: (d) => `mailto:?subject=${encodeURIComponent(d.title)}&body=${encodeURIComponent(d.text + '\n\n' + d.url)}`,
+  };
+  function closeMenu(restore) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (opener) opener.setAttribute('aria-expanded', 'false');
+    if (restore && opener) opener.focus();
+  }
+  function openMenu(btn, d) {
+    current = d; opener = btn;
+    menu.querySelectorAll('[data-share-to]').forEach((a) => { a.href = links[a.dataset.shareTo](d); });
+    menu.querySelector('[data-share-url-text]').textContent = d.url;
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const r = btn.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    const left = Math.min(Math.max(12, r.right - m.width), innerWidth - m.width - 12);
+    const below = r.bottom + 8 + m.height < innerHeight;
+    menu.style.left = left + 'px';
+    menu.style.top = (below ? r.bottom + 8 : Math.max(12, r.top - m.height - 8)) + 'px';
+    menu.querySelector('[data-share-copy]').focus();
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (_) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      t.remove(); return ok;
+    }
+  }
+  document.addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('[data-share]');
+    if (btn) {
+      ev.preventDefault();
+      const d = { title: btn.dataset.shareTitle, text: btn.dataset.shareText, url: btn.dataset.shareUrl };
+      if (!menu.hidden && opener === btn) { closeMenu(true); return; }
+      // Phones and some desktops have a system share sheet; use it, and fall back to our menu.
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share(d); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      openMenu(btn, d);
+      return;
+    }
+    if (ev.target.closest('[data-share-copy]') && current) {
+      const ok = await copy(current.url);
+      closeMenu(true);
+      toast(ok ? 'Link copied' : 'Couldn’t copy. The link is shown in the menu.');
+      return;
+    }
+    if (ev.target.closest('[data-share-to]')) { setTimeout(() => closeMenu(false), 0); return; }
+    if (menu && !menu.hidden && !ev.target.closest('#share-menu')) closeMenu(false);
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(true); });
+  addEventListener('resize', () => closeMenu(false));
+  addEventListener('scroll', () => closeMenu(false), { passive: true });
+
+  /* ---------------- the deck ---------------- */
   const grid = document.querySelector('.deck-grid');
   if (!grid) return;
   const status = document.querySelector('[data-status]');
   const say = (t) => { if (status) status.textContent = t; };
+  const itemOf = (flip) => flip.closest('.deck-item');
 
   function setFlipped(flip, on, focus) {
     flip.classList.toggle('is-flipped', on);
+    itemOf(flip).classList.toggle('is-open', on && narrow());
     const back = flip.querySelector('.face--back');
     const front = flip.querySelector('.face--front');
     back.inert = on; front.inert = !on;
     if (focus) (on ? front.querySelector('.c-more') : back).focus({ preventScroll: true });
   }
 
-  let allMode = false; // true after "Flip all": taps then turn single cards back without touching the rest
+  // On phones a face-up card widens to the full row; animate the reflow so neighbours glide instead of jumping.
+  function withReflow(change) {
+    if (!narrow() || reduceMotion() || !document.startViewTransition) { change(); return null; }
+    const items = [...grid.children];
+    items.forEach((it, i) => { it.style.viewTransitionName = `slot-${i}`; it.style.viewTransitionClass = 'deck-slot'; });
+    const vt = document.startViewTransition(change);
+    vt.finished.finally(() => items.forEach((it) => { it.style.viewTransitionName = ''; it.style.viewTransitionClass = ''; }));
+    return vt;
+  }
 
-  grid.addEventListener('click', (ev) => {
-    if (ev.target.closest('.c-more')) return;              // Details opens the card's page
-    const flip = ev.target.closest('.flip');
-    if (!flip) return;
-    const keyboard = ev.detail === 0;
-    if (flip.classList.contains('is-flipped')) {           // tap a face-up card: turn it back
-      if (pending && pending.cards.includes(flip)) pending.cards = pending.cards.filter((f) => f !== flip);
-      setFlipped(flip, false, keyboard);
-      return;
-    }
-    setFlipped(flip, true, keyboard);
-    if (!allMode) {                                        // one card face up at a time:
-      flushPending(flip);                                  // finish any earlier hand-off first
-      const others = [...grid.querySelectorAll('.flip.is-flipped')].filter((f) => f !== flip);
-      if (!others.length) return;
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      pending = { cards: others, timer: setTimeout(() => flushPending(), reduce ? 0 : 520) };
-    }
-  });
-
-  // The previously open card turns back shortly after the new one opens, not at the same moment.
-  let pending = null;
+  let allMode = false;   // after "Flip all", taps turn single cards without touching the rest
+  let pending = null;    // on wide screens the previously open card turns back just after the new one opens
   function flushPending(keep) {
     if (!pending) return;
     clearTimeout(pending.timer);
@@ -44,27 +109,59 @@
     pending = null;
   }
 
+  grid.addEventListener('click', (ev) => {
+    if (ev.target.closest('.c-more')) return;            // Details/About opens the card's page
+    const flip = ev.target.closest('.flip');
+    if (!flip) return;
+    const keyboard = ev.detail === 0;
+    if (flip.classList.contains('is-flipped')) {         // tap a face-up card: turn it back
+      if (pending) pending.cards = pending.cards.filter((f) => f !== flip);
+      const vt = withReflow(() => setFlipped(flip, false, keyboard));
+      return;
+    }
+    const others = allMode ? [] : [...grid.querySelectorAll('.flip.is-flipped')].filter((f) => f !== flip);
+    if (narrow()) {
+      // One reflow: the old card closes and the new one opens together, then bring it into view.
+      flushPending();
+      const vt = withReflow(() => { others.forEach((f) => setFlipped(f, false, false)); setFlipped(flip, true, keyboard); });
+      const settle = () => itemOf(flip).scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+      vt ? vt.finished.then(settle) : settle();
+      return;
+    }
+    setFlipped(flip, true, keyboard);
+    flushPending(flip);
+    if (others.length) pending = { cards: others, timer: setTimeout(() => flushPending(), reduceMotion() ? 0 : 520) };
+  });
+
   const allBtn = document.querySelector('[data-flip-all]');
   if (allBtn) allBtn.addEventListener('click', () => {
     const on = allBtn.getAttribute('aria-pressed') !== 'true';
-    allMode = on;
-    flushPending();
+    allMode = on; flushPending();
     allBtn.setAttribute('aria-pressed', String(on));
     allBtn.querySelector('span').textContent = on ? 'Turn all face down' : 'Flip all';
     const flips = [...grid.querySelectorAll('.deck-item:not([hidden]) .flip')];
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    flips.forEach((f, i) => setTimeout(() => setFlipped(f, on, false), reduce ? 0 : i * 45));
+    flips.forEach((f, i) => setTimeout(() => {
+      f.classList.toggle('is-flipped', on);
+      f.querySelector('.face--back').inert = on; f.querySelector('.face--front').inert = !on;
+      itemOf(f).classList.remove('is-open');            // keep the grid compact when everything is face up
+    }, reduceMotion() ? 0 : i * 45));
     say(on ? 'All cards turned face up.' : 'All cards turned face down.');
   });
 
   const shuffleBtn = document.querySelector('[data-shuffle]');
   if (shuffleBtn) shuffleBtn.addEventListener('click', () => {
-    const items = [...grid.children];
+    const cover = grid.querySelector('.deck-item--cover');
+    const items = [...grid.children].filter((it) => it !== cover);
     for (let i = items.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [items[i], items[j]] = [items[j], items[i]];
     }
-    items.forEach((it) => grid.appendChild(it));
+    const apply = () => { items.forEach((it) => grid.appendChild(it)); if (cover) grid.appendChild(cover); };
+    if (document.startViewTransition && !reduceMotion()) {
+      const all = [...grid.children];
+      all.forEach((it, i) => { it.style.viewTransitionName = `slot-${i}`; it.style.viewTransitionClass = 'deck-slot'; });
+      document.startViewTransition(apply).finished.finally(() => all.forEach((it) => { it.style.viewTransitionName = ''; it.style.viewTransitionClass = ''; }));
+    } else apply();
     say('Deck shuffled.');
   });
 

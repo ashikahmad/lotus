@@ -154,7 +154,6 @@ p{margin:0}
 .law-head h1{font-size:clamp(40px,6vw,72px);font-weight:700}
 .law-quote{margin:24px 0 0;padding:0 0 0 22px;border-left:4px solid var(--gold)}
 .law-quote p{font:500 clamp(22px,2.6vw,30px)/1.3 var(--head)}
-.law-short{margin-top:20px;display:inline-block;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:500}
 .law-body{max-width:var(--wrap);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(16px,4vw,40px) 0;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:flex-start}
 .law-article{flex:999 1 560px;min-width:0;max-width:720px}
 .law-article section+section{margin-top:44px}
@@ -164,7 +163,7 @@ p{margin:0}
 .law-article p+p{margin-top:14px}
 .use ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .use li{position:relative;padding:16px 18px 16px 52px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:17px}
-.use li::before{content:"";position:absolute;left:18px;top:19px;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 5px #fff,0 0 0 1.5px var(--ink)}
+.use li::before{content:"";position:absolute;left:20px;top:20px;width:14px;height:7px;border-left:3px solid var(--c);border-bottom:3px solid var(--c);transform:rotate(-45deg)}
 .law-aside{flex:1 1 280px;min-width:0;display:grid;gap:20px;position:sticky;top:96px}
 @media (max-width:900px){.law-aside{position:static}}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
@@ -198,10 +197,64 @@ p{margin:0}
 
 .flip.is-flipped .face--front{cursor:pointer}
 
-/* ---------- page transitions (deck ⇄ law page) ---------- */
-@view-transition{navigation:auto}
 
+/* ---------- cover card title (no box) ---------- */
+.c-title{position:relative;z-index:1;margin:5cqw 0 0;text-align:center;font:700 13cqw/1 var(--head);letter-spacing:.16em;padding-left:.16em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.deck-item--cover .c-foot p{font-weight:600}
+
+/* ---------- header share + light button ---------- */
+.nav-share{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:600 14px var(--body);color:var(--ink);cursor:pointer;margin-left:4px}
+.nav-share:hover{border-color:var(--ink)}
+.nav-share .ci{width:16px;height:16px}
+@media (max-width:560px){.nav-share span{display:none}.nav-share{padding:0 12px}}
+.btn .ci{width:18px;height:18px}
+.btn--light{background:#fff;color:var(--ink);border-color:#fff}
+.btn--light:hover{background:rgba(255,255,255,.88)}
+.law-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.hero-fan{display:block;text-decoration:none;border-radius:24px;cursor:pointer}
+.hero-fan:focus-visible{outline-offset:8px}
+
+/* ---------- law and about pages ---------- */
+.original{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.original code{font-size:13px;background:var(--paper);padding:1px 5px;border-radius:5px}
+.panel-sub{margin-top:20px}
+.suits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.suit{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 18px}
+.suit h3{display:flex;align-items:center;gap:8px;font-size:18px;margin-bottom:8px}
+.suit h3 .ci{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--c);stroke:#fff}
+.about .law-quote p{font-size:clamp(20px,2.2vw,26px)}
+.pager-name .ci{display:inline-block;width:20px;height:20px;vertical-align:-3px;margin-right:4px}
+
+/* ---------- share menu + toast ---------- */
+.share-menu{position:fixed;z-index:60;width:min(300px,calc(100vw - 24px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 24px 60px rgba(30,42,54,.25)}
+.share-menu[hidden]{display:none}
+.share-title{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2px 6px 10px}
+.share-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.share-list a,.share-list button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:600 14px var(--body);text-decoration:none;cursor:pointer}
+.share-list a:hover,.share-list button:hover{background:var(--paper-2)}
+.share-list svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.share-list [data-share-copy]{grid-column:1/-1;background:var(--ink);color:#fff}
+.share-list [data-share-copy]:hover{background:#2B3A49}
+.share-url{margin:10px 6px 2px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.toast{position:fixed;z-index:70;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font:600 14px var(--body);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+
+/* ---------- polish ---------- */
+.deck,.play{scroll-margin-top:76px}
 .deck-item{scroll-margin:100px 0}
+.law-card .card{box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.flip.is-flipped .face--front{cursor:pointer}
+@media (max-width:600px){
+  .deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .law-card{max-width:240px}
+  /* a face-up card takes the whole row so its text is readable */
+  .deck-grid{grid-auto-flow:row dense}
+  .deck-item.is-open{grid-column:1/-1}
+  .deck-item.is-open .flip{max-width:360px;margin:0 auto}
+}
+
+/* ---------- page transitions (deck ⇄ card page) ---------- */
+@view-transition{navigation:auto}
 .law .law-card .flip{view-transition-name:law-card}
 .law-hero{view-transition-name:law-hero}
 .law-head{view-transition-name:t-head}
@@ -210,39 +263,49 @@ p{margin:0}
 .law-article section:nth-child(3){view-transition-name:t-s3}
 .law-aside{view-transition-name:t-aside}
 .pager{view-transition-name:t-pager}
+/* card-to-card (Previous/Next) is a plain crossfade: drop the per-section names */
+.vt-plain .law-head,.vt-plain .law-article section,.vt-plain .law-aside,.vt-plain .pager{view-transition-name:none}
 @keyframes vt-fade-in{from{opacity:0}}
 @keyframes vt-fade-out{to{opacity:0}}
-@keyframes vt-drop-in{from{transform:translateY(-100%)}}
-@keyframes vt-rise-out{to{transform:translateY(-100%)}}
-@keyframes vt-up-in{from{opacity:0;transform:translateY(22px)}}
-@keyframes vt-down-out{to{opacity:0;transform:translateY(14px)}}
-::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-group(law-card){animation-duration:.62s;z-index:5}
-
-/* opening */
-html:active-view-transition-type(to-detail)::view-transition-old(root){animation:vt-fade-out .32s ease both}
-html:active-view-transition-type(to-detail)::view-transition-new(root){animation:vt-fade-in .3s .1s ease both}
-html:active-view-transition-type(to-detail)::view-transition-new(law-hero){animation:vt-drop-in .58s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-head){animation:vt-up-in .45s .34s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-s1){animation:vt-up-in .45s .46s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-aside){animation:vt-up-in .45s .52s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-s2){animation:vt-up-in .45s .58s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-s3){animation:vt-up-in .45s .70s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(to-detail)::view-transition-new(t-pager){animation:vt-up-in .45s .82s cubic-bezier(.2,.8,.2,1) both}
-/* closing: the same steps in reverse */
-html:active-view-transition-type(to-deck)::view-transition-old(t-pager){animation:vt-down-out .2s 0s ease both}
-html:active-view-transition-type(to-deck)::view-transition-old(t-s3){animation:vt-down-out .2s .04s ease both}
-html:active-view-transition-type(to-deck)::view-transition-old(t-s2){animation:vt-down-out .2s .08s ease both}
-html:active-view-transition-type(to-deck)::view-transition-old(t-aside){animation:vt-down-out .2s .1s ease both}
-html:active-view-transition-type(to-deck)::view-transition-old(t-s1){animation:vt-down-out .2s .12s ease both}
-html:active-view-transition-type(to-deck)::view-transition-old(t-head){animation:vt-down-out .2s .16s ease both}
-html:active-view-transition-type(to-deck)::view-transition-old(law-hero){animation:vt-rise-out .45s .2s cubic-bezier(.5,0,.75,0) both}
-html:active-view-transition-type(to-deck)::view-transition-group(law-card){animation-delay:.24s}
-html:active-view-transition-type(to-deck)::view-transition-old(root){animation:vt-fade-out .3s .3s ease both}
-html:active-view-transition-type(to-deck)::view-transition-new(root){animation:vt-fade-in .35s .3s ease both}
-/* browsers without cross-page transitions: a gentle staggered entrance on the law page */
+@keyframes vt-wipe-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-wipe-out{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes vt-rise-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes vt-sink-out{to{opacity:0;transform:translateY(10px)}}
+:root{--vt-ease:cubic-bezier(.22,1,.36,1);--vt-ease-in:cubic-bezier(.55,0,.75,.2)}
+::view-transition-group(*){animation-duration:.4s;animation-timing-function:var(--vt-ease)}
+/* the travelling card: always on top */
+::view-transition-group(law-card){animation-duration:.66s;z-index:10}
+/* the deck's card shows a Details button and the page's card doesn't: crossfade them during the flight */
+/* opening: the deck stays put underneath, the band wipes down, the text rises in after the card lands */
+html:active-view-transition-type(to-detail)::view-transition-old(root){animation:none}
+html:active-view-transition-type(to-detail)::view-transition-new(root){animation:vt-fade-in .28s .08s ease both}
+html:active-view-transition-type(to-detail)::view-transition-new(law-hero){animation:vt-wipe-in .6s .04s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-head){animation:vt-rise-in .5s .38s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-s1){animation:vt-rise-in .5s .5s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-aside){animation:vt-rise-in .5s .56s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-s2){animation:vt-rise-in .5s .62s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-s3){animation:vt-rise-in .5s .7s var(--vt-ease) both}
+html:active-view-transition-type(to-detail)::view-transition-new(t-pager){animation:vt-rise-in .5s .78s var(--vt-ease) both}
+/* closing: text sinks away, the band wipes up, the card flies home, the deck fades back */
+html:active-view-transition-type(to-deck)::view-transition-old(t-pager),
+html:active-view-transition-type(to-deck)::view-transition-old(t-s3),
+html:active-view-transition-type(to-deck)::view-transition-old(t-s2),
+html:active-view-transition-type(to-deck)::view-transition-old(t-aside),
+html:active-view-transition-type(to-deck)::view-transition-old(t-s1){animation:vt-sink-out .22s var(--vt-ease-in) both}
+html:active-view-transition-type(to-deck)::view-transition-old(t-head){animation:vt-sink-out .22s .06s var(--vt-ease-in) both}
+html:active-view-transition-type(to-deck)::view-transition-old(law-hero){animation:vt-wipe-out .42s .14s var(--vt-ease-in) both}
+html:active-view-transition-type(to-deck)::view-transition-group(law-card){animation-delay:.12s}
+html:active-view-transition-type(to-deck)::view-transition-old(root){animation:vt-fade-out .3s .18s ease both}
+html:active-view-transition-type(to-deck)::view-transition-new(root){animation:vt-fade-in .3s .18s ease both}
+/* previous/next: quick crossfade, card swaps in place */
+html:active-view-transition-type(law-to-law)::view-transition-group(*){animation-duration:.32s}
+html:active-view-transition-type(law-to-law)::view-transition-old(law-card){animation:vt-fade-out .2s ease both;opacity:1}
+html:active-view-transition-type(law-to-law)::view-transition-new(law-card){animation:vt-fade-in .28s .06s ease both}
+/* deck reflow on phones (a face-up card widening to the full row) */
+::view-transition-group(.deck-slot){animation-duration:.42s;animation-timing-function:var(--vt-ease)}
+/* browsers without cross-page transitions: a gentle staggered entrance on card pages */
 @media (prefers-reduced-motion:no-preference){
-  .no-vt .law-head,.no-vt .law-article section,.no-vt .law-aside,.no-vt .pager{animation:vt-up-in .5s cubic-bezier(.2,.8,.2,1) both}
+  .no-vt .law-head,.no-vt .law-article section,.no-vt .law-aside,.no-vt .pager{animation:vt-rise-in .5s var(--vt-ease) both}
   .no-vt .law-article section:nth-child(1){animation-delay:.1s}
   .no-vt .law-aside{animation-delay:.15s}
   .no-vt .law-article section:nth-child(2){animation-delay:.2s}

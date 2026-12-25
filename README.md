@@ -3,7 +3,9 @@
 A static site for the LOTUS card deck: 15 laws in 4 suits.
 
 - **Home page** (`index.html`): every card face down. Tap a card to turn it over; tap **Details** to open its page. Includes Flip all, Shuffle and a filter by suit.
-- **Card pages** (`laws/<slug>/`): the law, a plain-language explanation, where it comes from, when to use it, and sources.
+- **Card pages** (`laws/<slug>/`): the law, a plain-language explanation, where it comes from, when to use it, the original source and further reading.
+- **About page** (`about/`): opened from the 16th card, the cover. Explains the deck, its four suits and ways to play.
+- **Sharing**: every page has a Share button (the phone's share sheet where available, otherwise a menu with Copy link, WhatsApp, X, Facebook, LinkedIn and Email). Each page has its own link-preview image in `assets/og/`.
 
 No build tools are needed to host it. It's plain HTML, CSS and a small script.
 
@@ -40,6 +42,13 @@ All text lives in `tools/laws.py`, and the illustrations in `tools/illustrations
 
 ```
 python3 tools/build.py
+```
+
+If you changed a card's text or picture, also refresh its link-preview image (needs Playwright with Chromium):
+
+```
+pip install playwright && playwright install chromium
+python3 tools/make_og.py
 ```
 
 Then commit the changed files.

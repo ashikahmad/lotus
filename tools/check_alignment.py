@@ -70,7 +70,13 @@ async def main():
                         if it["boxed"] and not it["multi"] and abs(it["off"])>1.5: bad.append((w,path,it))
                     for it in await pg.evaluate(ROWS): rowbad.append((w,path,it))
                     await pg.keyboard.press("Escape"); await pg.wait_for_timeout(700)
-                    await pg.click('.nav-share'); await pg.wait_for_timeout(200)
+                    if await pg.locator('.nav-share').is_visible():
+                        await pg.click('.nav-share'); await pg.wait_for_timeout(200)
+                    else:  # phones: the actions live in the hamburger menu; check its rows, then open Share from it
+                        await pg.click('[data-nav-menu]'); await pg.wait_for_timeout(200)
+                        for it in await pg.evaluate(JS):
+                            if it["boxed"] and not it["multi"] and abs(it["off"])>1.5: bad.append((w,path,it))
+                        await pg.click('.nav-act[data-share]'); await pg.wait_for_timeout(200)
                 for it in await pg.evaluate(JS):
                     if it["boxed"] and not it["multi"] and abs(it["off"])>1.5: bad.append((w,path,it))
                 for it in await pg.evaluate(ROWS): rowbad.append((w,path,it))

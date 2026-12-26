@@ -1,0 +1,67 @@
+name: Suggest a law
+description: Propose a law, razor, principle or effect for the deck.
+title: "Law: "
+labels: ["law suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The deck stays at 16 cards, so a new law replaces an existing one. Please read
+        [what makes a good law for the deck](https://github.com/ashikahmad/lotus/blob/main/CONTRIBUTING.md#what-makes-a-good-law-for-the-deck)
+        first. One law per issue. To vote for a suggestion, add a 👍 reaction to it.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The name people already know it by.
+      placeholder: Sturgeon's Law
+    validations:
+      required: true
+  - type: textarea
+    id: law
+    attributes:
+      label: The law in one sentence
+      description: About 20 words or fewer, so it fits on a card.
+      placeholder: Ninety percent of everything is crud.
+    validations:
+      required: true
+  - type: textarea
+    id: origin
+    attributes:
+      label: Origin and source
+      description: Who coined it, and where. A link to a book, paper or reliable article.
+    validations:
+      required: true
+  - type: dropdown
+    id: suit
+    attributes:
+      label: Suit
+      options:
+        - Time & Work
+        - Thinking
+        - People
+        - Luck & Leverage
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in the deck
+      description: Where would someone outside its home field run into it?
+    validations:
+      required: true
+  - type: input
+    id: replace
+    attributes:
+      label: Card it could replace (optional)
+      placeholder: "e.g. 06 Hick’s Law"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It's an established, named idea with a traceable origin, not a quote or a new coinage.
+          required: true
+        - label: It isn't already in the deck, or a near-twin of a card that is.
+          required: true

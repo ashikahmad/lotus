@@ -38,4 +38,8 @@ for law in LAWS:
 for law in LAWS:
     if law["n"] in (6, 8, 9):
         assert 'class="c-num u"' in build.card_front_print(law) and 'class="u"' in build.card_back(law), f"{law['n']} not underlined"
-print("ok: 4 sheets line up front to back; 15 QR codes and short links match their cards; 06, 08 and 09 underlined")
+# 4) The "Fix a fact" issue form lists every card, in deck order.
+form = open(os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "fix-a-fact.yml"), encoding="utf-8").read()
+listed = [ln.strip()[3:-1] for ln in form.splitlines() if ln.strip()[:4] == '- "0' or ln.strip()[:4] == '- "1']
+assert listed == [f'{law["n"]:02d} {law["name"]}' for law in LAWS], "fix-a-fact.yml card list is out of date with tools/laws.py"
+print("ok: 4 sheets line up front to back; 15 QR codes and short links match their cards; 06, 08 and 09 underlined; issue form lists every card")

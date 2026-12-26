@@ -13,11 +13,12 @@
   /* ---------------- theme ---------------- */
   const rootEl = document.documentElement;
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
-  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const themeBtns = document.querySelectorAll('[data-theme-toggle]');
   const effective = () => rootEl.dataset.theme || (systemDark.matches ? 'dark' : 'light');
   function paintThemeUi() {
     const dark = effective() === 'dark';
-    if (themeBtn) themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtns.forEach((b) => { if (b.querySelector('[data-theme-label]')) return; const t = dark ? 'Switch to light theme' : 'Switch to dark theme'; b.setAttribute('aria-label', t); b.title = t; });
+    document.querySelectorAll('[data-theme-label]').forEach((l) => { l.textContent = dark ? 'Light theme' : 'Dark theme'; });
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       m.content = rootEl.dataset.theme ? (dark ? '#121A23' : '#F4F1EA') : (m.media.includes('dark') ? '#121A23' : '#F4F1EA');
     });
@@ -32,7 +33,7 @@
     };
     if (document.startViewTransition && !reduceMotion()) document.startViewTransition(apply); else apply();
   }
-  if (themeBtn) themeBtn.addEventListener('click', () => setTheme(effective() === 'dark' ? 'light' : 'dark'));
+  themeBtns.forEach((b) => b.addEventListener('click', () => setTheme(effective() === 'dark' ? 'light' : 'dark')));
   systemDark.addEventListener('change', paintThemeUi);
   paintThemeUi();
 
@@ -125,6 +126,40 @@
     if (pb) pb.addEventListener('click', () => window.print());
     addEventListener('beforeprint', () => sheets.querySelectorAll('.sheet').forEach((sh) => { sh.style.transform = 'none'; }));
     addEventListener('afterprint', fit);
+  }
+
+  /* ---------------- phone menu: the page links fold under the hamburger (≤ 820 px) ---------------- */
+  const head = document.querySelector('.site-head');
+  const navBtn = document.querySelector('[data-nav-menu]');
+  if (head && navBtn) {
+    const setNav = (open, refocus) => {
+      head.classList.toggle('nav-open', open);
+      navBtn.setAttribute('aria-expanded', String(open));
+      navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      if (open) { const first = head.querySelector('.nav-links a'); if (first) first.focus(); }
+      else if (refocus) navBtn.focus();
+    };
+    navBtn.addEventListener('click', () => setNav(!head.classList.contains('nav-open'), false));
+    document.addEventListener('click', (ev) => {
+      if (!head.classList.contains('nav-open')) return;
+      if (ev.target.closest('.nav-links a, .nav-links [data-share]')) { setNav(false, false); return; }  // the theme row keeps the menu open
+      if (!ev.target.closest('.nav-links, [data-nav-menu]')) setNav(false, false);
+    });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && head.classList.contains('nav-open')) setNav(false, true); });
+    matchMedia('(min-width: 821px)').addEventListener('change', (m) => { if (m.matches) setNav(false, false); });
+  }
+
+  /* ---------------- GitHub star count on the About page (quietly absent if GitHub doesn't answer) ---------------- */
+  const starEl = document.querySelector('[data-stars]');
+  if (starEl) {
+    const show = (n) => { if (typeof n === 'number') { starEl.textContent = n.toLocaleString(); starEl.hidden = false; starEl.setAttribute('aria-label', `${n} stars`); } };
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('lotus-stars') || 'null'); } catch (_) {}
+    if (cached) show(cached);
+    else fetch('https://api.github.com/repos/ashikahmad/lotus', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) { show(d.stargazers_count); try { sessionStorage.setItem('lotus-stars', JSON.stringify(d.stargazers_count)); } catch (_) {} } })
+      .catch(() => {});
   }
 
   /* ---------------- the deck ---------------- */

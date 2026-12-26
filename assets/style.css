@@ -35,10 +35,37 @@ p{margin:0}
 .brand-mark{width:28px;height:28px;fill:var(--gold);stroke:var(--brand-stroke);stroke-width:1.4;stroke-linejoin:round}
 .brand-name{font:700 20px/1 var(--head);letter-spacing:.12em}
 .brand-sub{font:500 13px/1 var(--body);color:var(--muted);padding-left:10px;border-left:1px solid var(--line)}
-.site-nav{display:flex;align-items:center;gap:4px}
-.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 14px/1 var(--body);letter-spacing:.005em;color:var(--ink-2)}
-.site-nav a:hover{background:var(--paper-2)}
-@media (max-width:560px){.brand-sub{display:none}.site-nav a{padding:0 10px}}
+.site-nav{display:flex;align-items:center;gap:6px}
+.nav-links{display:flex;align-items:center;gap:4px;margin-right:6px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 14px/1 var(--body);letter-spacing:.005em;color:var(--ink-2)}
+.nav-links a:hover{background:var(--paper-2)}
+/* round icon buttons in the header: theme, GitHub star, share, menu (one size, one look) */
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .fill,.nav-act .fill{fill:currentColor;stroke:none}  /* the GitHub mark is a filled shape */
+.nav-links .nav-sep,.nav-links .nav-act{display:none}  /* menu-only: the separator and the action rows (beats .nav-links a) */
+.nav-menu-btn{display:none}
+.nav-menu-btn .i-x,.nav-menu-btn[aria-expanded=true] .i-bars{display:none}
+.nav-menu-btn[aria-expanded=true] .i-x{display:block}
+/* phones and narrow tablets: the page links fold into a menu under the hamburger, so the header never wraps */
+@media (max-width:820px){
+  .site-head{gap:8px}
+  .site-nav{gap:4px}
+  .nav-menu-btn{display:inline-flex}
+  .site-nav > .icon-btn:not(.nav-menu-btn){display:none}  /* every action moves into the menu */
+  .nav-links{display:none;position:absolute;top:calc(100% + 6px);right:clamp(16px,4vw,40px);z-index:30;flex-direction:column;align-items:stretch;gap:2px;min-width:228px;margin:0;padding:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(30,42,54,.25)}
+  .site-head.nav-open .nav-links{display:flex}
+  .nav-links a{border-radius:12px;font-size:16px;color:var(--ink)}
+  .nav-links .nav-sep{display:block;height:1px;margin:6px 8px;background:var(--line)}
+  .nav-links .nav-act{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;
+    font:600 16px/1 var(--body);color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+  .nav-act:hover{background:var(--paper-2)}
+  .nav-act svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+@media (max-width:1000px){.brand-sub{display:none}}
+@media (max-width:360px){.brand-name{font-size:18px}}
 .site-foot{max-width:var(--wrap);margin:80px auto 0;padding:32px clamp(16px,4vw,40px) 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:grid;gap:6px}
 
 /* ---------- buttons, chips ---------- */
@@ -220,10 +247,6 @@ p{margin:0}
 .deck-item--cover .c-foot p{font-weight:600}
 
 /* ---------- header share + light button ---------- */
-.nav-share{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font:600 14px var(--body);color:var(--ink);cursor:pointer;margin-left:4px}
-.nav-share:hover{border-color:var(--ink)}
-.nav-share .ci{width:16px;height:16px}
-@media (max-width:560px){.nav-share span{display:none}.nav-share{padding:0 12px}}
 .btn .ci{width:18px;height:18px}
 .btn--light{background:#fff;color:#1E2A36;border-color:#fff}
 .btn--light:hover{background:rgba(255,255,255,.88)}
@@ -347,9 +370,6 @@ html:active-view-transition-type(law-to-law)::view-transition-new(law-card){anim
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* ---------- theme toggle + dark-only touches ---------- */
-.theme-toggle{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;margin-left:4px}
-.theme-toggle:hover{border-color:var(--ink)}
-.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme-toggle .i-sun{display:none}
 :root[data-theme=dark] .theme-toggle .i-sun{display:block}
 :root[data-theme=dark] .theme-toggle .i-moon{display:none}
@@ -369,12 +389,8 @@ html:active-view-transition-type(law-to-law)::view-transition-new(law-card){anim
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .law-article h2::before,:root:not([data-theme=light]) .use li::before{--mark:color-mix(in srgb,var(--c) 55%,#fff)}}
 .law-article h2::before{background:var(--mark,var(--c))}
 .use li::before{border-color:var(--mark,var(--c))}
-/* phones: keep the header on one line (the logo already leads to the deck) */
-@media (max-width:560px){.site-nav a[href$="#deck"]{display:none}.site-head{gap:8px}}
-@media (max-width:360px){.site-nav a{display:none}.brand-name{font-size:18px}}
 
 /* ---------- print page ---------- */
-@media (max-width:720px){.site-nav .nav-print{display:none}}
 .print-page{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .print-hero{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px)}
 .print-hero h1{font-size:clamp(44px,7vw,80px)}
@@ -428,3 +444,12 @@ html:active-view-transition-type(law-to-law)::view-transition-new(law-card){anim
   .sheet{transform:none!important;break-after:page;page-break-after:always}
   .card,.card::before,.c-box,.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* About: ways to help (star count filled in by app.js when GitHub answers) */
+.help-links{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.help-links a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px;margin:0 -10px;border-radius:10px;text-decoration:none;font:600 16px/1 var(--body);color:var(--ink)}
+.help-links a:hover{background:var(--paper)}
+.help-links .ci{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.help-links .stars{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;margin-left:auto;border:1px solid var(--line);border-radius:999px;font:600 13px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.help-links .stars[hidden]{display:none}
+.help-note{margin-top:10px}

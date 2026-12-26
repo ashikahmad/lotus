@@ -9,6 +9,7 @@ from illustrations import CA
 
 SITE_NAME = "LOTUS"
 SUBTITLE = "Laws of the Universe"
+REPO_URL = "https://github.com/ashikahmad/lotus"         # source, stars and contribution issues
 BASE_URL = "https://ashikahmad.github.io/lotus"      # where the site is published (used for share links and previews)
 BASE_PATH = "/lotus/"                                # same, as a path (used by the 404 page)
 e = html.escape
@@ -24,6 +25,10 @@ ICON = {
     "people": '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>',
     "luck":   '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/>',
     "lotus":  '<path d="M12 20c-3-3-3-8 0-13 3 5 3 10 0 13zM12 20c-4 0-8-3-9-8 4 0 7 2 9 8zM12 20c4 0 8-3 9-8-4 0-7 2-9 8z"/>',
+    "star":   '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    "bulb":   '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    "check":  '<path d="M4 12.5l5 5L20 6.5"/>',
+    "github": '<path class="fill" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>',  # mark-github-24 from GitHub's Octicons (@primer/octicons, MIT)
     "share":  '<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
 }
 def icon(k, cls="ci", label=None):
@@ -43,6 +48,8 @@ def art(law):
 ARROW_R = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></svg>'
 ARROW_L = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>'
 
+THEME_SVG = '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+
 ORN = ('<svg class="c-orn" viewBox="0 0 200 8" aria-hidden="true">'
        '<path d="M10 4H93M107 4H190M100 1L103 4L100 7L97 4Z"/>'
        '<circle cx="1.5" cy="4" r=".8"/><circle cx="5.5" cy="4" r=".8"/>'
@@ -55,9 +62,11 @@ def TURN(law):
 def num(n): return f"{n:02d}"
 def law_url(law): return f"{BASE_URL}/laws/{law['slug']}/"
 
-def share_button(title, text, url, label="Share", cls="btn btn--ghost btn--sm"):
+def share_button(title, text, url, label="Share", cls="btn btn--ghost btn--sm", icon_only=False):
+    named = f' aria-label="{e(label)}" title="{e(label)}"' if icon_only else ""
     return (f'<button class="{cls}" type="button" data-share data-share-title="{e(title)}" '
-            f'data-share-text="{e(text)}" data-share-url="{e(url)}">{icon("share")}<span>{e(label)}</span></button>')
+            f'data-share-text="{e(text)}" data-share-url="{e(url)}"{named}>{icon("share")}'
+            f'{"" if icon_only else f"<span>{e(label)}</span>"}</button>')
 
 # ---------- card faces ----------
 def card_front(law, href=None, flip_back=False):
@@ -191,14 +200,22 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <a class="brand" href="{up}index.html">{icon('lotus', 'brand-mark')}<span class="brand-name">{SITE_NAME}</span><span class="brand-sub">{SUBTITLE}</span></a>
-  <nav class="site-nav" aria-label="Site"><a href="{up}index.html#deck">The deck</a><a href="{up}about/index.html">About</a><a class="nav-print" href="{up}print/index.html">Print</a>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    {share_button(share[0], share[1], share[2], "Share", "nav-share")}</nav>
+  <nav class="site-nav" aria-label="Site">
+    <div class="nav-links" id="nav-links"><a href="{up}index.html#deck">The deck</a><a href="{up}about/index.html">About</a><a href="{up}print/index.html">Print</a>
+      <span class="nav-sep" role="separator"></span>
+      <button class="nav-act theme-toggle" type="button" data-theme-toggle>{THEME_SVG}<span data-theme-label>Dark theme</span></button>
+      <a class="nav-act" href="{REPO_URL}">{icon("github")}<span>GitHub</span></a>
+      {share_button(share[0], share[1], share[2], "Share", "nav-act")}</div>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">{THEME_SVG}</button>
+    <a class="icon-btn nav-gh" href="{REPO_URL}" aria-label="LOTUS on GitHub" title="LOTUS on GitHub">{icon("github")}</a>
+    {share_button(share[0], share[1], share[2], "Share", "icon-btn nav-share", icon_only=True)}
+    <button class="icon-btn nav-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-nav-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="i-x" d="M6 6l12 12M18 6L6 18"/></svg></button></nav>
 </header>
 {body}
 <footer class="site-foot">
   <p><strong>{SITE_NAME}</strong> · {SUBTITLE}. A field deck of 15 laws, razors and principles in 4 suits.</p>
   <p>Illustrations and text made for this deck. Sources are listed on each card’s page. <a href="{up}print/index.html">Print the deck</a>.</p>
+  <p>The deck is open source. <a href="{REPO_URL}">Star it on GitHub</a>, <a href="{REPO_URL}/issues/new?template=suggest-a-law.yml">suggest a law</a> or <a href="{REPO_URL}/issues/new?template=fix-a-fact.yml">fix a fact</a>.</p>
 </footer>
 <div class="share-menu" id="share-menu" role="dialog" aria-modal="false" aria-labelledby="share-title" hidden>
   <p class="share-title" id="share-title">Share</p>
@@ -257,10 +274,10 @@ def build_index():
       {''.join(f'<li style="--c:{c["color"]}">{icon(k)}<span>{e(c["name"])}</span></li>' for k, c in CATEGORIES.items())}
     </ul>
   </div>
-  <a class="hero-fan" href="about/index.html" data-vt-card aria-label="About LOTUS">
+  <a class="hero-fan" href="#deck" aria-label="Go to the deck">
     <div class="fan-card fan-card--3" aria-hidden="true">{card_back(LAWS[8])}</div>
     <div class="fan-card fan-card--2" aria-hidden="true">{card_back(LAWS[4])}</div>
-    <div class="fan-card fan-card--1" data-vt-source aria-hidden="true">{cover_card()}</div>
+    <div class="fan-card fan-card--1" aria-hidden="true">{cover_card()}</div>
   </a>
 </section>
 
@@ -396,6 +413,13 @@ def build_about():
   </article>
   <aside class="law-aside">
     <div class="panel"><h2>The printed deck</h2><p class="original">16 poker-size cards (63 × 88 mm): this cover plus 15 laws. Every QR code points to a short link such as <code>/lotus/1/</code>, which opens that card’s page.</p><p class="original" style="margin-top:12px"><a class="arrow-link" href="../print/index.html">Print it yourself{ARROW_R}</a></p></div>
+    <div class="panel"><h2>Help improve the deck</h2><p class="original">The deck stays at sixteen cards, so a new law replaces an old one. Facts and sources can always get better.</p>
+      <ul class="help-links">
+        <li><a href="{REPO_URL}">{icon("star")}<span>Star on GitHub</span><b class="stars" data-stars hidden></b></a></li>
+        <li><a href="{REPO_URL}/issues/new?template=suggest-a-law.yml">{icon("bulb")}<span>Suggest a law</span></a></li>
+        <li><a href="{REPO_URL}/issues/new?template=fix-a-fact.yml">{icon("check")}<span>Fix a fact or source</span></a></li>
+      </ul>
+      <p class="original help-note"><a class="arrow-link" href="{REPO_URL}/blob/main/CONTRIBUTING.md">How suggestions are chosen{ARROW_R}</a></p></div>
     <div class="panel"><h2>Start reading</h2><ul class="related"><li><a href="../laws/murphys-law/index.html" style="--c:{CATEGORIES['luck']['color']}"><span>01</span>Murphy’s Law</a></li></ul></div>
   </aside>
 </div>

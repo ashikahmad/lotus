@@ -64,7 +64,7 @@
 
   function sourceFor(slug) {
     if (lastLink) {
-      const own = lastLink.querySelector('[data-vt-source]') || lastLink.closest('.flip');
+      const own = lastLink.closest('.flip');
       if (own) return own;
     }
     return document.querySelector(`[data-slug="${slug}"] .flip`);

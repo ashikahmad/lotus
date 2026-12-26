@@ -10,7 +10,7 @@ def card_id(cell):
     """Card number in a sheet cell ('cover' for the cover, None for an empty cell)."""
     if not cell: return None
     if "card--cover" in cell: return "cover"
-    m = re.search(r'class="c-num">(\d+)<', cell) or re.search(r'class="c-corner"><span>(\d+)<', cell)
+    m = re.search(r'class="c-num[^"]*">(\d+)<', cell) or re.search(r'class="c-corner"><span[^>]*>(\d+)<', cell)
     return m.group(1)
 
 # 1) Each back sits behind its own front when the sheet is flipped on the long edge (rows mirrored).
@@ -34,4 +34,8 @@ for law in LAWS:
     assert f'url=../laws/{law["slug"]}/"' in open(page, encoding="utf-8").read(), f"/{law['n']}/ doesn't redirect to {law['slug']}"
     assert os.path.exists(os.path.join(ROOT, "laws", law["slug"], "index.html")), f"no page for {law['slug']}"
 
-print("ok: 4 sheets line up front to back; 15 QR codes and short links match their cards")
+# 3) 06 and 09 are underlined wherever they're printed (they read the same upside down).
+for law in LAWS:
+    if law["n"] in (6, 9):
+        assert 'class="c-num u"' in build.card_front_print(law) and 'class="u"' in build.card_back(law), f"{law['n']} not underlined"
+print("ok: 4 sheets line up front to back; 15 QR codes and short links match their cards; 06 and 09 underlined")

@@ -37,6 +37,10 @@ COVER = {"slug": "about", "name": "About LOTUS", "color": "#1E2A36"}
 def art(law):
     return CA[law["n"]].replace("occ-yarn", f"occ-{law['slug']}")
 
+def TURN(law):
+    """6 and 9 read the same upside down (the back's lower corner is turned), so they're underlined."""
+    return " u" if law["n"] in (6, 9) else ""
+
 def num(n): return f"{n:02d}"
 def law_url(law): return f"{BASE_URL}/laws/{law['slug']}/"
 
@@ -51,7 +55,7 @@ def card_front(law, href=None, flip_back=False):
     back_btn = (f'<button class="c-turn" type="button" data-turn aria-label="Turn {e(law["name"])} face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     return f'''<div class="card card--front" style="--c:{c['color']}">
-  <div class="c-top"><span class="c-num">{num(law['n'])}</span><span class="c-ttl">{e(law['name'])}</span>{icon(law['cat'], label=c['name'])}</div>
+  <div class="c-top"><span class="c-num{TURN(law)}">{num(law['n'])}</span><span class="c-ttl">{e(law['name'])}</span>{icon(law['cat'], label=c['name'])}</div>
   <p class="c-box c-law">{e(law['card_law'])}</p>
   <svg class="c-art" viewBox="0 0 160 160" aria-hidden="true">{art(law)}</svg>
   <div class="c-box c-foot"><p>{e(law['short'])}</p>{more}</div>{back_btn}
@@ -60,10 +64,10 @@ def card_front(law, href=None, flip_back=False):
 def card_back(law):
     c = CATEGORIES[law["cat"]]
     return f'''<div class="card card--back" style="--c:{c['color']}">
-  <div class="c-corner"><span>{num(law['n'])}</span>{icon(law['cat'])}</div>
+  <div class="c-corner"><span{' class="u"' if TURN(law) else ''}>{num(law['n'])}</span>{icon(law['cat'])}</div>
   <svg class="c-icon" viewBox="0 0 160 160" aria-hidden="true">{art(law)}</svg>
   <span class="c-name">{e(law['name'])}</span>
-  <div class="c-corner c-corner--b"><span>{num(law['n'])}</span>{icon(law['cat'])}</div>
+  <div class="c-corner c-corner--b"><span{' class="u"' if TURN(law) else ''}>{num(law['n'])}</span>{icon(law['cat'])}</div>
 </div>'''
 
 def cover_card(href=None, flip_back=False):
@@ -103,7 +107,7 @@ def qr_svg(url, label):
 def card_front_print(law):
     c = CATEGORIES[law["cat"]]
     return f'''<div class="card card--front card--print" style="--c:{c['color']}">
-  <div class="c-top"><span class="c-num">{num(law['n'])}</span><span class="c-ttl">{e(law['name'])}</span>{icon(law['cat'])}</div>
+  <div class="c-top"><span class="c-num{TURN(law)}">{num(law['n'])}</span><span class="c-ttl">{e(law['name'])}</span>{icon(law['cat'])}</div>
   <p class="c-box c-law">{e(law['card_law'])}</p>
   <svg class="c-art" viewBox="0 0 160 160" aria-hidden="true">{art(law)}</svg>
   <div class="c-box c-foot"><p>{e(law['short'])}</p>{qr_svg(f"{BASE_URL}/{law['n']}/", law['name'])}</div>

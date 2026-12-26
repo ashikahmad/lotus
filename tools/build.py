@@ -38,8 +38,8 @@ def art(law):
     return CA[law["n"]].replace("occ-yarn", f"occ-{law['slug']}")
 
 def TURN(law):
-    """6 and 9 read the same upside down (the back's lower corner is turned), so they're underlined."""
-    return " u" if law["n"] in (6, 9) else ""
+    """06, 08 and 09 read as other numbers upside down (the back's lower corner is turned), so they're underlined."""
+    return " u" if law["n"] in (6, 8, 9) else ""
 
 def num(n): return f"{n:02d}"
 def law_url(law): return f"{BASE_URL}/laws/{law['slug']}/"

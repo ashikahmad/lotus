@@ -38,8 +38,11 @@ def art(law):
     return CA[law["n"]].replace("occ-yarn", f"occ-{law['slug']}")
 
 # Header ornament: both lines and the diamond in one drawing with one stroke, so they share a weight and scale with the card.
+# Ornament separator: line, open diamond, and two dots fading each end (same colour and weight as the line).
 ORN = ('<svg class="c-orn" viewBox="0 0 200 8" aria-hidden="true">'
-       '<path d="M0 4H93M107 4H200M100 1L103 4L100 7L97 4Z"/></svg>')
+       '<path d="M10 4H93M107 4H190M100 1L103 4L100 7L97 4Z"/>'
+       '<circle cx="1.5" cy="4" r=".8"/><circle cx="5.5" cy="4" r=".8"/>'
+       '<circle cx="194.5" cy="4" r=".8"/><circle cx="198.5" cy="4" r=".8"/></svg>')
 
 def TURN(law):
     """06, 08 and 09 read as other numbers upside down (the back's lower corner is turned), so they're underlined."""

@@ -144,6 +144,7 @@ p{margin:0}
 /* back */
 .card--back{align-items:center;justify-content:center;gap:7cqw;text-align:center}
 .c-corner{position:absolute;z-index:1;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:4.8cqw 5.6cqw;font:500 4.4cqw/1 var(--head);letter-spacing:.08em}
+.u{text-decoration:underline;text-decoration-thickness:.6cqw;text-underline-offset:.8cqw}  /* 06 and 09 read the same upside down */
 .c-corner .ci{width:6.4cqw;height:6.4cqw;stroke:#fff}
 .c-corner--b{top:auto;bottom:0;transform:rotate(180deg)}
 .c-icon{position:relative;z-index:1;width:52cqw;height:52cqw;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}

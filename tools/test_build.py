@@ -34,8 +34,8 @@ for law in LAWS:
     assert f'url=../laws/{law["slug"]}/"' in open(page, encoding="utf-8").read(), f"/{law['n']}/ doesn't redirect to {law['slug']}"
     assert os.path.exists(os.path.join(ROOT, "laws", law["slug"], "index.html")), f"no page for {law['slug']}"
 
-# 3) 06 and 09 are underlined wherever they're printed (they read the same upside down).
+# 3) 06, 08 and 09 are underlined wherever they're printed (they read the same upside down).
 for law in LAWS:
-    if law["n"] in (6, 9):
+    if law["n"] in (6, 8, 9):
         assert 'class="c-num u"' in build.card_front_print(law) and 'class="u"' in build.card_back(law), f"{law['n']} not underlined"
-print("ok: 4 sheets line up front to back; 15 QR codes and short links match their cards; 06 and 09 underlined")
+print("ok: 4 sheets line up front to back; 15 QR codes and short links match their cards; 06, 08 and 09 underlined")

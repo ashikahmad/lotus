@@ -79,7 +79,7 @@ def cover_card(href=None, flip_back=False):
             f'<div class="c-box c-foot c-foot--stack"><p>15 laws · 4 suits</p><div class="c-chips">{chips}</div></div>')
     return f'''<div class="card card--front card--cover" style="--c:{COVER['color']}">
   <div class="c-top"><span class="c-num"></span><span class="c-ttl">Laws of the Universe</span>{icon('lotus')}</div>
-  <p class="c-title">LOTUS</p>
+  <p class="c-box c-law c-law--lotus">LOTUS</p>
   <svg class="c-art" viewBox="0 0 160 160" aria-hidden="true">{COVER_ART}</svg>
   {foot}{back_btn}
 </div>'''

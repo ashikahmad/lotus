@@ -274,10 +274,10 @@ def build_index():
       {''.join(f'<li style="--c:{c["color"]}">{icon(k)}<span>{e(c["name"])}</span></li>' for k, c in CATEGORIES.items())}
     </ul>
   </div>
-  <a class="hero-fan" href="about/index.html" data-vt-card aria-label="About LOTUS">
+  <a class="hero-fan" href="#deck" aria-label="Go to the deck">
     <div class="fan-card fan-card--3" aria-hidden="true">{card_back(LAWS[8])}</div>
     <div class="fan-card fan-card--2" aria-hidden="true">{card_back(LAWS[4])}</div>
-    <div class="fan-card fan-card--1" data-vt-source aria-hidden="true">{cover_card()}</div>
+    <div class="fan-card fan-card--1" aria-hidden="true">{cover_card()}</div>
   </a>
 </section>
 

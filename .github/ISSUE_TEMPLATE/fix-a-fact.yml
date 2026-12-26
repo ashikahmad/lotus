@@ -1,0 +1,47 @@
+name: Fix a fact or source
+description: Report a wrong fact, a broken or weak source, or a typo on a card or its page.
+title: "Fix: "
+labels: ["fact fix"]
+body:
+  - type: dropdown
+    id: card
+    attributes:
+      label: Card
+      options:
+        - "Cover / About"
+        - "01 Murphy’s Law"
+        - "02 Parkinson’s Law"
+        - "03 Hofstadter’s Law"
+        - "04 Hanlon’s Razor"
+        - "05 The Pareto Principle"
+        - "06 Hick’s Law"
+        - "07 The Peter Principle"
+        - "08 Dunning-Kruger Effect"
+        - "09 Goodhart’s Law"
+        - "10 Occam’s Razor"
+        - "11 Chesterton’s Fence"
+        - "12 Brooks’s Law"
+        - "13 Kidlin’s Law"
+        - "14 Falkland’s Law"
+        - "15 Segal’s Law"
+        - "Several cards / the whole site"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+      description: Quote the text as it appears now.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link that backs up the correction. Not needed for typos.

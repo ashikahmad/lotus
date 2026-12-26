@@ -127,6 +127,40 @@
     addEventListener('afterprint', fit);
   }
 
+  /* ---------------- phone menu: the page links fold under the hamburger (≤ 820 px) ---------------- */
+  const head = document.querySelector('.site-head');
+  const navBtn = document.querySelector('[data-nav-menu]');
+  if (head && navBtn) {
+    const setNav = (open, refocus) => {
+      head.classList.toggle('nav-open', open);
+      navBtn.setAttribute('aria-expanded', String(open));
+      navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      if (open) { const first = head.querySelector('.nav-links a'); if (first) first.focus(); }
+      else if (refocus) navBtn.focus();
+    };
+    navBtn.addEventListener('click', () => setNav(!head.classList.contains('nav-open'), false));
+    document.addEventListener('click', (ev) => {
+      if (!head.classList.contains('nav-open')) return;
+      if (ev.target.closest('.nav-links a')) { setNav(false, false); return; }
+      if (!ev.target.closest('.nav-links, [data-nav-menu]')) setNav(false, false);
+    });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && head.classList.contains('nav-open')) setNav(false, true); });
+    matchMedia('(min-width: 821px)').addEventListener('change', (m) => { if (m.matches) setNav(false, false); });
+  }
+
+  /* ---------------- GitHub star count on the About page (quietly absent if GitHub doesn't answer) ---------------- */
+  const starEl = document.querySelector('[data-stars]');
+  if (starEl) {
+    const show = (n) => { if (typeof n === 'number') { starEl.textContent = n.toLocaleString(); starEl.hidden = false; starEl.setAttribute('aria-label', `${n} stars`); } };
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('lotus-stars') || 'null'); } catch (_) {}
+    if (cached) show(cached);
+    else fetch('https://api.github.com/repos/ashikahmad/lotus', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) { show(d.stargazers_count); try { sessionStorage.setItem('lotus-stars', JSON.stringify(d.stargazers_count)); } catch (_) {} } })
+      .catch(() => {});
+  }
+
   /* ---------------- the deck ---------------- */
   const grid = document.querySelector('.deck-grid');
   if (!grid) return;

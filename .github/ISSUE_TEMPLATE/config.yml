@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How suggestions are chosen
+    url: https://github.com/ashikahmad/lotus/blob/main/CONTRIBUTING.md
+    about: Read this before suggesting a law. The deck stays at 16 cards.

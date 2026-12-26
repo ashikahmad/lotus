@@ -17,7 +17,7 @@
   const effective = () => rootEl.dataset.theme || (systemDark.matches ? 'dark' : 'light');
   function paintThemeUi() {
     const dark = effective() === 'dark';
-    themeBtns.forEach((b) => { if (!b.querySelector('[data-theme-label]')) b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); });
+    themeBtns.forEach((b) => { if (b.querySelector('[data-theme-label]')) return; const t = dark ? 'Switch to light theme' : 'Switch to dark theme'; b.setAttribute('aria-label', t); b.title = t; });
     document.querySelectorAll('[data-theme-label]').forEach((l) => { l.textContent = dark ? 'Light theme' : 'Dark theme'; });
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       m.content = rootEl.dataset.theme ? (dark ? '#121A23' : '#F4F1EA') : (m.media.includes('dark') ? '#121A23' : '#F4F1EA');

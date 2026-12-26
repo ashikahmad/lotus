@@ -120,18 +120,14 @@ p{margin:0}
   box-shadow:0 6px 18px rgba(30,42,54,.16);transition:transform .25s,box-shadow .25s;font-family:var(--body)}
 .card::before{content:"";position:absolute;inset:0;background:url("pattern.svg") center/19cqw 19cqw;pointer-events:none}
 .card::after{content:"";position:absolute;inset:2.4cqw;border:1px solid rgba(255,255,255,.28);border-radius:4cqw;pointer-events:none}
-.c-top{position:relative;z-index:2;display:grid;grid-template-columns:8cqw 1fr 8cqw;align-items:center;gap:2.4cqw;
-  margin:4cqw 4cqw 0;padding:4cqw 4.8cqw 3.6cqw;border-radius:2.4cqw 2.4cqw 0 0;background:rgba(255,255,255,.82);color:#1B1B1B;
-  font:600 4.4cqw/1 var(--head);letter-spacing:.08em}
-/* the header sits in the law box (10px in, like the bottom box); an ornament separates them: line and diamond in one weight */
-.c-top::after{content:'';position:absolute;left:4.8cqw;right:4.8cqw;bottom:0;height:1px;
-  background:linear-gradient(90deg,rgba(27,27,27,.32) calc(50% - 3.6cqw),transparent calc(50% - 3.6cqw),transparent calc(50% + 3.6cqw),rgba(27,27,27,.32) calc(50% + 3.6cqw))}
-.c-top::before{content:'';position:absolute;left:50%;bottom:-1.2cqw;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;transform:rotate(45deg);border:1px solid rgba(27,27,27,.32)}
-.c-top + .c-box{margin-top:0;border-radius:0 0 2.4cqw 2.4cqw;padding-top:3.6cqw}
+.c-top{position:relative;z-index:1;display:grid;grid-template-columns:8cqw 1fr 8cqw;align-items:center;gap:2.4cqw;font:600 4.4cqw/1 var(--head);letter-spacing:.08em}
+/* the header (number, title, suit) and the law share one box, 10px in like the bottom box; an ornament separates them */
+.c-head{margin-top:4cqw}
+.c-orn{display:block;width:100%;height:auto;margin:2cqw 0;fill:none;stroke:#1B1B1B;stroke-opacity:.32;stroke-width:1}
 .c-ttl{text-align:center;font:700 4cqw/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .c-top .ci{justify-self:end;width:6.4cqw;height:6.4cqw;stroke:#1B1B1B}
 .c-box{position:relative;z-index:1;margin:0 4cqw;padding:4cqw 4.8cqw;border-radius:2.4cqw;background:rgba(255,255,255,.82);color:#1B1B1B}
-.c-law{margin-top:4cqw;font:700 5.6cqw/1.3 var(--head);text-align:center}
+.c-law{margin:0;font:700 5.6cqw/1.3 var(--head);text-align:center}
 .c-art{position:relative;z-index:0;flex:1;min-height:0;width:100%;margin:-6.4cqw 0;padding:0 10cqw;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .c-foot{display:flex;align-items:center;gap:4cqw;margin-bottom:4cqw}
 .c-foot p{flex:1;font:500 4.6cqw/1.35 var(--body)}
@@ -217,7 +213,7 @@ p{margin:0}
 .nf h1{font-size:clamp(40px,6vw,64px);margin-bottom:16px}
 
 /* ---------- cover card title (no box) ---------- */
-.c-law--lotus{font-size:11.9cqw;line-height:1.1;letter-spacing:.14em;padding-left:calc(4.8cqw + .14em)}  /* the cover's LOTUS in the box */
+.c-law--lotus{font-size:11.9cqw;line-height:1.1;letter-spacing:.14em;padding-left:.14em}  /* the cover's LOTUS in the box */
 .deck-item--cover .c-foot p{font-weight:600}
 
 /* ---------- header share + light button ---------- */
@@ -409,10 +405,9 @@ html:active-view-transition-type(law-to-law)::view-transition-new(law-card){anim
 .card--print{border-radius:0;box-shadow:none!important}
 /* printed cards: text at least 4 mm from the cut, border line 3.5 mm in, boxes 1 mm inside it with concentric corners */
 .card--print::after{inset:3.5mm;border-radius:2.5mm}
-.card--print .c-top{margin:4.5mm 4.5mm 0;padding:2.5mm 3mm 2.2mm;border-radius:1.5mm 1.5mm 0 0}
+.card--print .c-head{margin-top:4.5mm;padding:2.5mm 3mm}
 .card--print .c-corner{padding:4mm}
 .card--print .c-box{margin-left:4.5mm;margin-right:4.5mm;border-radius:1.5mm}
-.card--print .c-top + .c-box{border-radius:0 0 1.5mm 1.5mm}
 .card--print .c-foot{margin-bottom:4.5mm}
 .c-qr{flex:none;width:22cqw;height:22cqw;padding:.8cqw;background:#fff;border-radius:1.2cqw}  /* 2px white margin, corner concentric with its box */
 .mk{position:absolute;background:#555}

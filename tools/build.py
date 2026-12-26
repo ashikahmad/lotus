@@ -206,7 +206,7 @@ def page(title, desc, body, depth, body_class="", path="", og_image="og/home.jpg
       <button class="nav-act theme-toggle" type="button" data-theme-toggle>{THEME_SVG}<span data-theme-label>Dark theme</span></button>
       <a class="nav-act" href="{REPO_URL}">{icon("github")}<span>GitHub</span></a>
       {share_button(share[0], share[1], share[2], "Share", "nav-act")}</div>
-    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">{THEME_SVG}</button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">{THEME_SVG}</button>
     <a class="icon-btn nav-gh" href="{REPO_URL}" aria-label="LOTUS on GitHub" title="LOTUS on GitHub">{icon("github")}</a>
     {share_button(share[0], share[1], share[2], "Share", "icon-btn nav-share", icon_only=True)}
     <button class="icon-btn nav-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-nav-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="i-x" d="M6 6l12 12M18 6L6 18"/></svg></button></nav>

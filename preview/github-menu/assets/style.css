@@ -43,6 +43,8 @@ p{margin:0}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
 .icon-btn:hover{border-color:var(--ink)}
 .icon-btn svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .fill,.nav-act .fill{fill:currentColor;stroke:none}  /* the GitHub mark is a filled shape */
+.nav-links .nav-sep,.nav-links .nav-act{display:none}  /* menu-only: the separator and the action rows (beats .nav-links a) */
 .nav-menu-btn{display:none}
 .nav-menu-btn .i-x,.nav-menu-btn[aria-expanded=true] .i-bars{display:none}
 .nav-menu-btn[aria-expanded=true] .i-x{display:block}
@@ -51,10 +53,16 @@ p{margin:0}
   .site-head{gap:8px}
   .site-nav{gap:4px}
   .nav-menu-btn{display:inline-flex}
+  .site-nav > .icon-btn:not(.nav-menu-btn){display:none}  /* every action moves into the menu */
   .nav-links{display:none;position:absolute;top:calc(100% + 6px);right:clamp(16px,4vw,40px);z-index:30;flex-direction:column;align-items:stretch;gap:2px;min-width:228px;margin:0;padding:8px;
     background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(30,42,54,.25)}
   .site-head.nav-open .nav-links{display:flex}
   .nav-links a{border-radius:12px;font-size:16px;color:var(--ink)}
+  .nav-links .nav-sep{display:block;height:1px;margin:6px 8px;background:var(--line)}
+  .nav-links .nav-act{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;
+    font:600 16px/1 var(--body);color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+  .nav-act:hover{background:var(--paper-2)}
+  .nav-act svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
 @media (max-width:1000px){.brand-sub{display:none}}
 @media (max-width:360px){.brand-name{font-size:18px}}

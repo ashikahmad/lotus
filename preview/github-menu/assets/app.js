@@ -13,11 +13,12 @@
   /* ---------------- theme ---------------- */
   const rootEl = document.documentElement;
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
-  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const themeBtns = document.querySelectorAll('[data-theme-toggle]');
   const effective = () => rootEl.dataset.theme || (systemDark.matches ? 'dark' : 'light');
   function paintThemeUi() {
     const dark = effective() === 'dark';
-    if (themeBtn) themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtns.forEach((b) => { if (!b.querySelector('[data-theme-label]')) b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); });
+    document.querySelectorAll('[data-theme-label]').forEach((l) => { l.textContent = dark ? 'Light theme' : 'Dark theme'; });
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       m.content = rootEl.dataset.theme ? (dark ? '#121A23' : '#F4F1EA') : (m.media.includes('dark') ? '#121A23' : '#F4F1EA');
     });
@@ -32,7 +33,7 @@
     };
     if (document.startViewTransition && !reduceMotion()) document.startViewTransition(apply); else apply();
   }
-  if (themeBtn) themeBtn.addEventListener('click', () => setTheme(effective() === 'dark' ? 'light' : 'dark'));
+  themeBtns.forEach((b) => b.addEventListener('click', () => setTheme(effective() === 'dark' ? 'light' : 'dark')));
   systemDark.addEventListener('change', paintThemeUi);
   paintThemeUi();
 
@@ -141,7 +142,7 @@
     navBtn.addEventListener('click', () => setNav(!head.classList.contains('nav-open'), false));
     document.addEventListener('click', (ev) => {
       if (!head.classList.contains('nav-open')) return;
-      if (ev.target.closest('.nav-links a')) { setNav(false, false); return; }
+      if (ev.target.closest('.nav-links a, .nav-links [data-share]')) { setNav(false, false); return; }  // the theme row keeps the menu open
       if (!ev.target.closest('.nav-links, [data-nav-menu]')) setNav(false, false);
     });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && head.classList.contains('nav-open')) setNav(false, true); });

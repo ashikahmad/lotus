@@ -39,6 +39,10 @@ def art(law):
 
 # Header ornament: both lines and the diamond in one drawing with one stroke, so they share a weight and scale with the card.
 # Ornament separator: line, open diamond, and two dots fading each end (same colour and weight as the line).
+# One drawn arrow for every control (Details, All cards, Previous/Next, links), so they all match.
+ARROW_R = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></svg>'
+ARROW_L = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>'
+
 ORN = ('<svg class="c-orn" viewBox="0 0 200 8" aria-hidden="true">'
        '<path d="M10 4H93M107 4H190M100 1L103 4L100 7L97 4Z"/>'
        '<circle cx="1.5" cy="4" r=".8"/><circle cx="5.5" cy="4" r=".8"/>'
@@ -58,7 +62,7 @@ def share_button(title, text, url, label="Share", cls="btn btn--ghost btn--sm"):
 # ---------- card faces ----------
 def card_front(law, href=None, flip_back=False):
     c = CATEGORIES[law["cat"]]
-    more = (f'<a class="c-more" href="{href}" data-vt-card>Details<svg class="c-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></svg></a>' if href else "")
+    more = (f'<a class="c-more" href="{href}" data-vt-card>Details{ARROW_R}</a>' if href else "")
     back_btn = (f'<button class="c-turn" type="button" data-turn aria-label="Turn {e(law["name"])} face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     return f'''<div class="card card--front" style="--c:{c['color']}">
@@ -81,7 +85,7 @@ def card_back(law):
 
 def cover_card(href=None, flip_back=False):
     chips = "".join(f'<span class="c-chip" style="--c:{CATEGORIES[k]["color"]}">{icon(k)}</span>' for k in CATEGORIES)
-    more = (f'<a class="c-more" href="{href}" data-vt-card>About<svg class="c-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></svg></a>' if href else "")
+    more = (f'<a class="c-more" href="{href}" data-vt-card>About{ARROW_R}</a>' if href else "")
     back_btn = ('<button class="c-turn" type="button" data-turn aria-label="Turn the cover face down">'
                 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>' if flip_back else "")
     foot = (f'<div class="c-box c-foot"><p>Fifteen laws in four suits, and the story behind each.</p>{more}</div>' if href else
@@ -307,7 +311,7 @@ def pager(prev, nxt, up="../../"):
                     f'<span class="pager-dir">{label}</span><span class="pager-name">{icon("lotus")} About LOTUS</span></a>')
         return (f'<a class="pager-link {cls}" href="{up}laws/{item["slug"]}/index.html" style="--c:{CATEGORIES[item["cat"]]["color"]}">'
                 f'<span class="pager-dir">{label}</span><span class="pager-name"><b>{num(item["n"])}</b> {e(item["name"])}</span></a>')
-    return f'<nav class="pager" aria-label="Other cards">{link(prev, "← Previous", "pager-prev")}{link(nxt, "Next →", "pager-next")}</nav>'
+    return f'<nav class="pager" aria-label="Other cards">{link(prev, ARROW_L + "Previous", "pager-prev")}{link(nxt, "Next" + ARROW_R, "pager-next")}</nav>'
 
 def build_detail(i):
     law = LAWS[i]; c = CATEGORIES[law["cat"]]
@@ -329,7 +333,7 @@ def build_detail(i):
       </div>
     </div>
     <div class="law-head">
-      <a class="back" href="../../index.html#card-{law['slug']}" data-back><span aria-hidden="true">←</span> All cards</a>
+      <a class="back" href="../../index.html#card-{law['slug']}" data-back>{ARROW_L}All cards</a>
       <h1>{e(law['name'])}</h1>
       <blockquote class="law-quote"><p>“{e(law['law'])}”</p></blockquote>
       <div class="law-actions">{share_button(law['name'], share_text, law_url(law), "Share this law", "btn btn--light")}</div>
@@ -374,7 +378,7 @@ def build_about():
       </div>
     </div>
     <div class="law-head">
-      <a class="back" href="../index.html#card-about" data-back><span aria-hidden="true">←</span> All cards</a>
+      <a class="back" href="../index.html#card-about" data-back>{ARROW_L}All cards</a>
       <h1>About LOTUS</h1>
       <blockquote class="law-quote"><p>Fifteen laws, razors and principles that quietly run your life, in four suits.</p></blockquote>
       <div class="law-actions">{share_button(f"{SITE_NAME} — {SUBTITLE}", share_text, BASE_URL + "/", "Share the deck", "btn btn--light")}</div>
@@ -391,7 +395,7 @@ def build_about():
     <section class="use"><h2>Ways to play</h2><ul>{play}</ul></section>
   </article>
   <aside class="law-aside">
-    <div class="panel"><h2>The printed deck</h2><p class="original">16 poker-size cards (63 × 88 mm): this cover plus 15 laws. Every QR code points to a short link such as <code>/lotus/1/</code>, which opens that card’s page.</p><p class="original" style="margin-top:12px"><a href="../print/index.html">Print it yourself →</a></p></div>
+    <div class="panel"><h2>The printed deck</h2><p class="original">16 poker-size cards (63 × 88 mm): this cover plus 15 laws. Every QR code points to a short link such as <code>/lotus/1/</code>, which opens that card’s page.</p><p class="original" style="margin-top:12px"><a class="arrow-link" href="../print/index.html">Print it yourself{ARROW_R}</a></p></div>
     <div class="panel"><h2>Start reading</h2><ul class="related"><li><a href="../laws/murphys-law/index.html" style="--c:{CATEGORIES['luck']['color']}"><span>01</span>Murphy’s Law</a></li></ul></div>
   </aside>
 </div>

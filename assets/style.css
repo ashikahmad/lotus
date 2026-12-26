@@ -136,9 +136,10 @@ p{margin:0}
 .c-foot:has(> .c-qr) p{padding:2.8cqw 0}
 .c-foot--stack{flex-direction:column;gap:3cqw;text-align:center}
 .c-foot--stack p{flex:none;font-weight:600}
-.c-more{flex:none;display:inline-flex;align-items:center;gap:1.4cqw;min-height:max(44px,15cqw);padding:0 4.8cqw;border-radius:999px;background:#1E2A36;color:#fff;text-decoration:none;font:600 4.4cqw/1 var(--body);white-space:nowrap}
+.c-more{flex:none;display:inline-flex;align-items:center;gap:.4em;min-height:max(44px,15cqw);padding:0 4.8cqw;border-radius:999px;background:#1E2A36;color:#fff;text-decoration:none;font:600 4.4cqw/1 var(--body);white-space:nowrap}
 .c-more:hover{background:#000}
-.c-arrow{display:block;width:4.4cqw;height:4.4cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrow{display:block;flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}  /* one drawn arrow everywhere; sized to the label's text */
+.arrow-link{display:inline-flex;align-items:center;gap:.4em}
 .c-turn{position:absolute;z-index:2;top:3cqw;left:3cqw;width:max(44px,13cqw);height:max(44px,13cqw);border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;opacity:0;display:grid;place-items:center}
 .c-turn svg{width:7cqw;height:7cqw;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .c-turn:hover,.c-turn:focus-visible{opacity:1;background:rgba(0,0,0,.25)}
@@ -175,7 +176,7 @@ p{margin:0}
 .law-card{flex:0 1 320px;max-width:340px;width:100%;margin:0 auto;transform:rotate(-2.5deg);filter:drop-shadow(0 24px 40px rgba(0,0,0,.3))}
 .law-card .card{box-shadow:0 0 0 3px rgba(255,255,255,.9)!important}  /* beats the dark-theme card shadow */
 .law-head{flex:1 1 420px;min-width:0}
-.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;margin-bottom:24px;border-radius:999px;background:rgba(255,255,255,.16);text-decoration:none;font:600 14px var(--body)}
+.back{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 16px;margin-bottom:24px;border-radius:999px;background:rgba(255,255,255,.16);text-decoration:none;font:600 14px/1 var(--body)}
 .back:hover{background:rgba(255,255,255,.26)}
 .law-head h1{font-size:clamp(40px,6vw,72px);font-weight:700}
 .law-quote{margin:24px 0 0;padding:0 0 0 22px;border-left:4px solid var(--gold)}
@@ -205,7 +206,8 @@ p{margin:0}
 .pager-link::before{content:"";position:absolute;inset:0;background:url("pattern.svg") center/48px 48px}
 .pager-link>*{position:relative}
 .pager-next{text-align:right}
-.pager-dir{font:600 15px/1.2 var(--body);letter-spacing:0;opacity:.85}
+.pager-dir{display:flex;align-items:center;gap:.4em;font:600 15px/1.2 var(--body);letter-spacing:0;opacity:.85}
+.pager-next .pager-dir{justify-content:flex-end}
 .pager-name{font:700 22px/1.2 var(--head)}
 .c-num,.related span,.pager-name b{font-variant-numeric:tabular-nums}  /* after the font shorthands above, which reset it */
 .pager-link:hover{filter:brightness(1.08)}

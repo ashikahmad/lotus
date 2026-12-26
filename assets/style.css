@@ -315,6 +315,15 @@ html:active-view-transition-type(to-deck)::view-transition-old(t-s1){animation:v
 html:active-view-transition-type(to-deck)::view-transition-old(t-head){animation:vt-sink-out .09s .01s var(--vt-ease-in) both}
 html:active-view-transition-type(to-deck)::view-transition-old(law-hero){animation:vt-wipe-out .17s .03s var(--vt-ease) both,vt-fade-out .17s .03s ease-in both}
 html:active-view-transition-type(to-deck)::view-transition-group(law-card){animation-delay:.05s;animation-duration:.35s}
+/* coming home: the card turns face down in flight (front out to edge-on, then the back in) */
+html:active-view-transition-type(to-deck)::view-transition-old(law-card){animation:vt-turn-out .17s .05s cubic-bezier(.5,0,1,1) both}
+html:active-view-transition-type(to-deck)::view-transition-new(law-card){animation:vt-turn-in .2s .22s cubic-bezier(0,0,.3,1) both}
+@keyframes vt-turn-out{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(90deg)}}
+@keyframes vt-turn-in{from{transform:perspective(900px) rotateY(-90deg)}to{transform:perspective(900px) rotateY(0)}}
+/* ...and its slot glows for a moment so it's clear where you were */
+@keyframes home-glow{0%,35%{box-shadow:0 0 0 3px var(--gold),0 0 26px color-mix(in srgb,var(--gold) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent,0 0 0 transparent}}
+.deck-item.is-home .face--back .card{animation:home-glow 1.6s ease-out both}
+@media (prefers-reduced-motion:reduce){.deck-item.is-home .face--back .card{animation:none;box-shadow:0 0 0 3px var(--gold)}}
 html:active-view-transition-type(to-deck)::view-transition-old(root){animation:vt-fade-out .14s .08s ease both}
 html:active-view-transition-type(to-deck)::view-transition-new(root){animation:vt-fade-in .15s .08s ease both}
 /* previous/next: quick crossfade, card swaps in place */

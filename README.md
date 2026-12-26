@@ -74,3 +74,7 @@ Then commit the changed files.
 | 13 | Kidlin’s Law | `laws/kidlins-law/` |
 | 14 | Falkland’s Law | `laws/falklands-law/` |
 | 15 | Segal’s Law | `laws/segals-law/` |
+
+## Contributing
+
+Fact fixes and law suggestions are welcome; the deck stays at 16 cards. See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -92,23 +92,25 @@
     }
   });
 
-  // Back on the deck: show the card we came from face up (in its slot, or on the stage on phones), with or without an animation.
-  function restoreCard(slug, vt) {
+  // Back on the deck: the card we came from flies home into its grid slot and lands face down (the detail page
+  // already showed it in full); its slot glows briefly so it's clear where you were. Same on phones and wide screens.
+  function returnHome(slug, vt) {
     const item = document.querySelector(`[data-slug="${slug}"]`);
     if (!item) return;
-    let cur = stage.current();
-    if (cur && cur.item !== item) { stage.drop(); cur = null; }
-    if (!cur) item.scrollIntoView({ block: 'center', behavior: 'instant' });
-    const flip = cur ? cur.flip : narrow() ? stage.lift(item) : item.querySelector('.flip');
+    if (stage.current()) stage.drop();          // a page left with the card lifted (Back restores it from the cache)
+    const flip = item.querySelector('.flip');
+    item.scrollIntoView({ block: 'center', behavior: 'instant' });
     const inner = flip.querySelector('.flip-inner');
     inner.style.transition = 'none';
-    flip.classList.add('is-flipped', 'vt-flat');   // flat and front-only while the transition snapshots it (see pageswap)
-    flip.querySelector('.face--back').inert = true;
-    flip.querySelector('.face--front').inert = false;
+    flip.classList.remove('is-flipped', 'vt-flat');
+    const back = flip.querySelector('.face--back');
+    back.inert = false; flip.querySelector('.face--front').inert = true;
     const done = () => {
-      flip.style.viewTransitionName = ''; flip.classList.remove('vt-flat');
-      if (stage.current()) flip.querySelector('.c-more').focus({ preventScroll: true, focusVisible: false });   // on the stage: ready for Details or Esc
+      flip.style.viewTransitionName = '';
       requestAnimationFrame(() => requestAnimationFrame(() => { inner.style.transition = ''; }));
+      back.focus({ preventScroll: true, focusVisible: false });
+      item.classList.remove('is-home'); void item.offsetWidth; item.classList.add('is-home');
+      setTimeout(() => item.classList.remove('is-home'), 1700);
     };
     if (vt) { flip.style.viewTransitionName = 'law-card'; vt.finished.finally(done); } else done();
   }
@@ -124,7 +126,7 @@
     store.set(null);
     if (!from || !document.querySelector('.deck-grid')) return;
     if (vt) vt.types.add('to-deck');
-    restoreCard(from, vt);
+    returnHome(from, vt);
   }
 
   if ('onpagereveal' in window) addEventListener('pagereveal', (e) => arrive(e.viewTransition));

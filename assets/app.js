@@ -195,7 +195,10 @@
   const requestClose = () => { if (history.state && history.state.lotusStage) history.back(); else closeStage(); };
   if (stageEl) {
     stageEl.addEventListener('click', (ev) => {
-      if (ev.target.closest('.c-more')) return;               // Details opens the card's page
+      if (ev.target.closest('.c-more')) {                     // Details opens the card's page; coming back lands
+        if (history.state && history.state.lotusStage) history.replaceState(null, '');   // in the grid, not the stage
+        return;
+      }
       requestClose();                                         // anything else (backdrop, ×, the card) closes
     });
     addEventListener('popstate', () => { if (stage.current() && !(history.state && history.state.lotusStage)) closeStage(); });
